@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { connectDB } from "./config/mongo.js";
 import { serviceRoutes } from "./routes/service.route.js";
 import { bookingRoutes } from "./routes/booking.route.js";
+import { availabilityRoutes } from "./routes/availability.route.js";
 
 dotenv.config();
 
@@ -21,6 +22,7 @@ app.get("/", (req: Request, res: Response) => {
 
 app.use("/api/services", serviceRoutes);
 app.use("/api/bookings", bookingRoutes);
+app.use("/api", availabilityRoutes); // Matches /api/vendors/:vendorId/availability and /api/services/:id/slots
 
 connectDB().then(() => {
   app.listen(PORT, () => {
