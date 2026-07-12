@@ -5,9 +5,21 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 async function request(path: string, options: RequestInit = {}) {
   const url = `${BACKEND_URL}${path}`;
 
-  // Get session details from Better Auth client
-  const session = await authClient.getSession();
-  const token = session?.data?.session?.token;
+  // Get JWT token from Better Auth jwt plugin
+  let token: string | undefined;
+  try {
+    const jwtResponse = await (authClient as any).jwt();
+    token = jwtResponse?.data?.jwt || jwtResponse?.data?.token;
+  } catch {
+    // If jwt() fails or doesn't exist, fallback to session
+  }
+  
+  // Fallback to reading the token from session if getJwt didn't return it
+  // Better Auth might also return the jwt inside session data depending on config
+  if (!token) {
+    const session = await authClient.getSession();
+    token = session?.data?.session?.token;
+  }
 
   const headers = new Headers(options.headers);
   if (token) {

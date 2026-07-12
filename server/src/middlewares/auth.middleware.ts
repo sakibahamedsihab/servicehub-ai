@@ -29,16 +29,31 @@ export const verifyToken = async (
     res.status(401).json({ success: false, message: "Unauthorized: Invalid token format" });
     return;
   }
+  console.log("Verifying token:", token);
   try {
-    if (!JWKS) {
-      JWKS = jose.createRemoteJWKSet(new URL(JWKS_URL));
+    // We fetch the session from Next.js Better Auth using the Bearer token
+    // This correctly verifies the session string, bypassing the need for JWTs.
+    const response = await fetch("http://localhost:3000/api/auth/get-session", {
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
+    });
+
+    if (!response.ok) {
+      res.status(401).json({ success: false, message: "Unauthorized: Invalid token" });
+      return;
     }
-    const { payload } = await jose.jwtVerify(token, JWKS as any);
-    
+
+    const sessionData = await response.json();
+    if (!sessionData || !sessionData.user) {
+      res.status(401).json({ success: false, message: "Unauthorized: Invalid token" });
+      return;
+    }
+
     (req as any).user = {
-      id: payload.sub as string,
-      role: (payload.role as string) || "user",
-      email: payload.email as string,
+      id: sessionData.user.id,
+      role: sessionData.user.role || "user",
+      email: sessionData.user.email,
     };
     next();
   } catch (error) {
