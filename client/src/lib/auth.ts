@@ -14,7 +14,6 @@ export const auth = betterAuth({
         type: "string",
         required: false,
         defaultValue: "user",
-        input: true, // allow client to set role during sign-up
       },
     },
   },
