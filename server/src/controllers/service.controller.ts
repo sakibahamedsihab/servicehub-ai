@@ -6,7 +6,6 @@ import { ObjectId } from "mongodb";
 export const createService = async (req: Request, res: Response) => {
   try {
     const rawData = req.body;
-
     const validationResult = createServiceSchema.safeParse(rawData);
 
     if (!validationResult.success) {
@@ -21,7 +20,6 @@ export const createService = async (req: Request, res: Response) => {
     const validData = validationResult.data;
     const vendorId = (req as any).user.id;
 
-    // Attach vendorId and other default service fields
     const finalServiceData = {
       ...validData,
       vendorId: new ObjectId(vendorId),
@@ -50,7 +48,34 @@ export const createService = async (req: Request, res: Response) => {
 
 export const getAllServices = async (req: Request, res: Response) => {
   try {
-    const services = await servicesCollection.find().toArray();
+    const { category, minPrice, maxPrice, sort } = req.query;
+
+    const query: any = {};
+
+    if (category && typeof category === "string") {
+      query.category = category;
+    }
+
+    if (minPrice || maxPrice) {
+      query.price = {};
+      if (minPrice) {
+        query.price.$gte = Number(minPrice);
+      }
+      if (maxPrice) {
+        query.price.$lte = Number(maxPrice);
+      }
+    }
+
+    let sortOption: any = {};
+    if (sort === "price_asc") {
+      sortOption.price = 1;
+    } else if (sort === "price_desc") {
+      sortOption.price = -1;
+    } else {
+      sortOption.createdAt = -1; // Default newest first
+    }
+
+    const services = await servicesCollection.find(query).sort(sortOption).toArray();
 
     res.status(200).json({
       success: true,
@@ -69,7 +94,6 @@ export const getAllServices = async (req: Request, res: Response) => {
 export const getSingleService = async (req: Request, res: Response) => {
   try {
     const id = req.params.id as string;
-
     const query = { _id: new ObjectId(id) };
 
     const service = await servicesCollection.findOne(query);
@@ -102,7 +126,6 @@ export const updateService = async (req: Request, res: Response) => {
     const updatedData = req.body;
 
     const filter = { _id: new ObjectId(id) };
-
     const updateDoc = {
       $set: updatedData,
     };
