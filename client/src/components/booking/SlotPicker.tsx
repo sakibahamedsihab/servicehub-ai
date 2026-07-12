@@ -23,7 +23,6 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
-  // Fetch slots whenever the date changes
   useEffect(() => {
     if (!date) return;
 
@@ -76,17 +75,17 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-2xl space-y-6 shadow-sm">
-      <h3 className="font-bold text-lg text-zinc-900 dark:text-zinc-100">Schedule Appointment</h3>
+    <div className="bg-white border border-zinc-200 p-6 rounded-2xl space-y-6">
+      <h3 className="font-bold text-lg text-zinc-900">Schedule Appointment</h3>
 
       {error && (
-        <div className="p-3 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs rounded-lg">
+        <div className="p-3 bg-red-100 border border-red-200 text-red-650 text-xs rounded-lg font-semibold">
           {error}
         </div>
       )}
 
       {message && (
-        <div className="p-3 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs rounded-lg">
+        <div className="p-3 bg-emerald-100 border border-emerald-250 text-emerald-650 text-xs rounded-lg font-semibold">
           {message}
         </div>
       )}
@@ -94,24 +93,24 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
       <div className="space-y-4">
         {/* Date Selector */}
         <div>
-          <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">Choose Date</label>
+          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Choose Date</label>
           <input
             type="date"
             min={new Date().toISOString().split("T")[0]}
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-850 px-3 py-2 text-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
           />
         </div>
 
         {/* Time Slots grid */}
         {date && (
           <div>
-            <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Available Time Slots</label>
+            <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-2">Available Time Slots</label>
             {loading ? (
               <p className="text-zinc-500 text-xs">Loading available slots...</p>
             ) : slots.length === 0 ? (
-              <p className="text-zinc-500 text-xs bg-zinc-50 dark:bg-zinc-850/50 p-4 rounded-lg border border-dashed border-zinc-200 dark:border-zinc-800">
+              <p className="text-zinc-500 text-xs bg-zinc-50 p-4 rounded-lg border border-dashed border-zinc-300">
                 No slots configured or available for this date.
               </p>
             ) : (
@@ -122,12 +121,12 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
                     type="button"
                     disabled={!s.available}
                     onClick={() => setSelectedSlot(s.time)}
-                    className={`py-2 px-3 rounded-lg text-xs font-semibold border transition text-center ${
+                    className={`py-2 px-3 rounded-lg text-xs font-bold border transition text-center cursor-pointer ${
                       selectedSlot === s.time
-                        ? "bg-indigo-600 border-indigo-600 text-white"
+                        ? "bg-red-650 border-red-650 text-white"
                         : s.available
-                        ? "border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 bg-zinc-50 dark:bg-zinc-850 text-zinc-850 dark:text-zinc-100"
-                        : "border-zinc-100 dark:border-zinc-850 bg-zinc-100 dark:bg-zinc-900 text-zinc-400 cursor-not-allowed line-through"
+                        ? "border-zinc-300 hover:border-red-500 bg-zinc-50 text-zinc-800"
+                        : "border-zinc-100 bg-zinc-100 text-zinc-400 cursor-not-allowed line-through"
                     }`}
                   >
                     {s.time}
@@ -143,7 +142,7 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
         type="button"
         disabled={bookingLoading || !date || !selectedSlot}
         onClick={handleBooking}
-        className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-zinc-200 disabled:text-zinc-450 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-indigo-600/10"
+        className="w-full bg-zinc-900 hover:bg-zinc-800 disabled:bg-zinc-150 disabled:text-zinc-400 text-white font-bold py-2.5 rounded-lg text-xs transition uppercase tracking-wider shadow-md cursor-pointer"
       >
         {bookingLoading ? "Booking..." : "Book Appointment"}
       </button>
