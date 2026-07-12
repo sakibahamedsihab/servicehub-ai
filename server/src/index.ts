@@ -7,6 +7,7 @@ import { bookingRoutes } from "./routes/booking.route.js";
 import { availabilityRoutes } from "./routes/availability.route.js";
 import { vendorRoutes } from "./routes/vendor.route.js";
 import { adminRoutes } from "./routes/admin.route.js";
+import { uploadRoutes } from "./routes/upload.route.js";
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ app.use("/api/services", serviceRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/vendors", vendorRoutes); // Matches /api/vendors/profile and /api/vendors/:id
 app.use("/api/admin", adminRoutes); // Matches admin dashboard routes
+app.use("/api/uploads", uploadRoutes); // Matches upload endpoints
 app.use("/api", availabilityRoutes); // Matches /api/vendors/:vendorId/availability and /api/services/:id/slots
 
 connectDB().then(() => {
