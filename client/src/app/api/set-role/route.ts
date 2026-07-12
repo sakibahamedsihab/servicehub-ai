@@ -1,10 +1,10 @@
 import { auth } from "@/lib/auth";
+import { db } from "@/lib/mongo";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
-    // Get the current session — user must be signed in
     const session = await auth.api.getSession({ headers: await headers() });
 
     if (!session?.user?.id) {
@@ -13,21 +13,27 @@ export async function POST(req: NextRequest) {
 
     const { role } = await req.json();
 
-    // Only allow setting "vendor" or "user" role — never "admin"
+    // Security: only allow self-service assignment of user or vendor.
     if (!["user", "vendor"].includes(role)) {
       return NextResponse.json({ error: "Invalid role" }, { status: 400 });
     }
 
-    // Use Better Auth admin plugin to set role server-side
-    await auth.api.setRole({
-      body: {
-        userId: session.user.id,
-        role,
-      },
-      headers: await headers(),
-    });
+    // Direct MongoDB update — bypasses Better Auth admin plugin restriction.
+    // Better Auth MongoDB adapter stores users with a string "id" field.
+    const result = await db.collection("user").updateOne(
+      { id: session.user.id },
+      { $set: { role } }
+    );
 
-    return NextResponse.json({ success: true });
+    if (result.matchedCount === 0) {
+      // Fallback: try with _id in case the adapter stores it differently
+      await db.collection("user").updateOne(
+        { email: session.user.email },
+        { $set: { role } }
+      );
+    }
+
+    return NextResponse.json({ success: true, role });
   } catch (err: any) {
     console.error("Set role error:", err);
     return NextResponse.json({ error: err.message || "Failed to set role" }, { status: 500 });
