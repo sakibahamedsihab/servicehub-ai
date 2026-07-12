@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { db } from "./mongo.js";
+import { db } from "./mongo";
 import { admin, jwt } from "better-auth/plugins";
 
 export const auth = betterAuth({

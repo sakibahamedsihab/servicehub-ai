@@ -1,5 +1,5 @@
-import ServiceFilters from "@/components/services/ServiceFilters.js";
-import ServiceCard from "@/components/services/ServiceCard.js";
+import ServiceFilters from "@/components/services/ServiceFilters";
+import ServiceCard from "@/components/services/ServiceCard";
 
 interface SearchParams {
   category?: string;

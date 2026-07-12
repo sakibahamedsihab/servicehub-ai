@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import { authClient } from "@/lib/auth-client.js";
+import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
-import DemoLoginButton from "./DemoLoginButton.js";
+import DemoLoginButton from "./DemoLoginButton";
 
 export default function LoginForm() {
   const router = useRouter();

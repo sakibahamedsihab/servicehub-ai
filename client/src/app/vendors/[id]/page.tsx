@@ -1,4 +1,4 @@
-import ServiceCard from "@/components/services/ServiceCard.js";
+import ServiceCard from "@/components/services/ServiceCard";
 import Link from "next/link";
 
 interface PageProps {

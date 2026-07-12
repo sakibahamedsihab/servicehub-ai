@@ -1,7 +1,7 @@
-import { auth } from "@/lib/auth.js";
+import { auth } from "@/lib/auth";
 import { headers, cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import MyBookingCard from "@/components/booking/MyBookingCard.js";
+import MyBookingCard from "@/components/booking/MyBookingCard";
 
 export default async function CustomerBookingsPage() {
   const session = await auth.api.getSession({

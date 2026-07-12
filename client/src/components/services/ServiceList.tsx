@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { http } from "@/lib/http.js";
+import { http } from "@/lib/http";
 import { useRouter } from "next/navigation";
 
 interface Service {

@@ -1,4 +1,4 @@
-import SlotPicker from "@/components/booking/SlotPicker.js";
+import SlotPicker from "@/components/booking/SlotPicker";
 import Link from "next/link";
 
 interface PageProps {

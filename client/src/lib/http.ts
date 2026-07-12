@@ -1,4 +1,4 @@
-import { authClient } from "./auth-client.js";
+import { authClient } from "./auth-client";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 

@@ -1,7 +1,7 @@
-import { auth } from "@/lib/auth.js";
+import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import AvailabilityForm from "@/components/booking/AvailabilityForm.js";
+import AvailabilityForm from "@/components/booking/AvailabilityForm";
 
 export default async function VendorAvailabilityPage() {
   const session = await auth.api.getSession({

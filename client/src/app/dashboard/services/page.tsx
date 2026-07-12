@@ -1,8 +1,8 @@
-import { auth } from "@/lib/auth.js";
+import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import ServiceForm from "@/components/services/ServiceForm.js";
-import ServiceList from "@/components/services/ServiceList.js";
+import ServiceForm from "@/components/services/ServiceForm";
+import ServiceList from "@/components/services/ServiceList";
 
 export default async function VendorServicesPage() {
   const session = await auth.api.getSession({

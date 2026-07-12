@@ -1,5 +1,5 @@
 "use client";
-import { authClient } from "@/lib/auth-client.js";
+import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
