@@ -16,8 +16,8 @@ const router = express.Router();
 router.use(verifyToken);
 
 // Customer endpoints
-router.post("/", requireRole(["customer"]), createBooking);
-router.get("/my", requireRole(["customer"]), getMyBookings);
+router.post("/", requireRole(["user", "customer"]), createBooking);
+router.get("/my", requireRole(["user", "customer"]), getMyBookings);
 
 // Vendor endpoints
 router.get("/vendor", requireRole(["vendor"]), getVendorBookings);
