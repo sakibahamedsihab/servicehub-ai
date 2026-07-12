@@ -42,13 +42,22 @@ export default async function CustomerBookingsPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold text-zinc-900 dark:text-white">My Bookings</h1>
-        <p className="text-zinc-500 text-sm">Track the status of your booked service appointments.</p>
+        <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: "var(--cl-text)" }}>
+          My Bookings
+        </h1>
+        <p className="text-sm" style={{ color: "var(--cl-text-muted)" }}>
+          Track the status of your booked service appointments.
+        </p>
       </div>
 
       {bookings.length === 0 ? (
-        <div className="p-12 text-center border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl bg-white dark:bg-zinc-900">
-          <p className="text-zinc-500 text-sm">You have not booked any appointments yet.</p>
+        <div
+          className="p-12 text-center"
+          style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}
+        >
+          <p className="text-sm" style={{ color: "var(--cl-text-muted)" }}>
+            You have not booked any appointments yet.
+          </p>
         </div>
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
