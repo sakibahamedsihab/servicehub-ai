@@ -36,43 +36,44 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="max-w-md w-full mx-auto p-6 bg-white dark:bg-zinc-900 rounded-xl shadow-md border border-zinc-200 dark:border-zinc-800">
-      <h2 className="text-2xl font-bold mb-6 text-zinc-900 dark:text-zinc-100">Sign In</h2>
+    <div className="space-y-6">
       {error && (
-        <div className="p-3 mb-4 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm rounded-lg">
+        <div className="p-3 bg-red-100 border border-red-200 text-red-650 text-xs rounded-lg font-semibold">
           {error}
         </div>
       )}
-      <form onSubmit={handleSubmit} className="space-y-4">
+      
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Email Address</label>
+          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Email Address</label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="mt-1 block w-full rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-850 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Password</label>
+          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Password</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="mt-1 block w-full rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-850 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition"
+          className="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-2.5 rounded-lg text-sm transition uppercase tracking-wider cursor-pointer"
         >
           {loading ? "Signing in..." : "Sign In"}
         </button>
       </form>
-      <div className="mt-6 border-t border-zinc-100 dark:border-zinc-800 pt-6">
+      
+      <div className="pt-2 border-t border-zinc-100">
         <DemoLoginButton />
       </div>
     </div>
