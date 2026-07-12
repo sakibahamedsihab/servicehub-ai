@@ -49,7 +49,7 @@ export const upsertVendorProfile = async (req: Request, res: Response) => {
 // Retrieve a vendor profile by userId
 export const getVendorProfile = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const id = req.params.id as string;
     const profile = await vendorsCollection.findOne({ userId: new ObjectId(id) });
 
     if (!profile) {

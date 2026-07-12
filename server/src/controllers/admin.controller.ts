@@ -16,7 +16,7 @@ export const getAdminVendors = async (req: Request, res: Response) => {
 // 2. Toggle vendor verification status (Admin only)
 export const verifyVendor = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const id = req.params.id as string;
     const { isVerified } = req.body;
 
     if (typeof isVerified !== "boolean") {

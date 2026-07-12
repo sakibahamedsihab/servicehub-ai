@@ -25,16 +25,20 @@ export const verifyToken = async (
   }
 
   const token = authHeader.split(" ")[1];
+  if (!token) {
+    res.status(401).json({ success: false, message: "Unauthorized: Invalid token format" });
+    return;
+  }
   try {
     if (!JWKS) {
       JWKS = jose.createRemoteJWKSet(new URL(JWKS_URL));
     }
-    const { payload } = await jose.jwtVerify(token, JWKS);
+    const { payload } = await jose.jwtVerify(token, JWKS as any);
     
     (req as any).user = {
-      id: payload.sub,
-      role: payload.role || "user",
-      email: payload.email,
+      id: payload.sub as string,
+      role: (payload.role as string) || "user",
+      email: payload.email as string,
     };
     next();
   } catch (error) {

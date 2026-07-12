@@ -7,7 +7,7 @@ import { ObjectId } from "mongodb";
 // 1. Set or Update Availability (Vendor only)
 export const setAvailability = async (req: Request, res: Response) => {
   try {
-    const { vendorId } = req.params;
+    const vendorId = req.params.vendorId as string;
     const userId = (req as any).user.id;
 
     // Ownership check
@@ -56,7 +56,7 @@ export const setAvailability = async (req: Request, res: Response) => {
 // 2. Fetch Availability list for a Vendor
 export const getVendorAvailability = async (req: Request, res: Response) => {
   try {
-    const { vendorId } = req.params;
+    const vendorId = req.params.vendorId as string;
     const availability = await availabilityCollection
       .find({ vendorId: new ObjectId(vendorId) })
       .toArray();
@@ -71,7 +71,7 @@ export const getVendorAvailability = async (req: Request, res: Response) => {
 // 3. Get bookable slots for a service on a specific date (Public)
 export const getServiceSlots = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params; // serviceId
+    const id = req.params.id as string; // serviceId
     const { date } = req.query; // 'YYYY-MM-DD' query param
 
     if (!date || typeof date !== "string") {

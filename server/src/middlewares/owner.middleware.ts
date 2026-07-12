@@ -8,7 +8,7 @@ export const checkServiceOwner = async (
   next: NextFunction,
 ) => {
   const user = (req as any).user;
-  const { id } = req.params;
+  const id = req.params.id as string;
 
   try {
     const service = await servicesCollection.findOne({ _id: new ObjectId(id) });
@@ -35,7 +35,7 @@ export const checkBookingOwner = async (
   next: NextFunction,
 ) => {
   const user = (req as any).user;
-  const { id } = req.params;
+  const id = req.params.id as string;
 
   try {
     const booking = await bookingsCollection.findOne({ _id: new ObjectId(id) });
