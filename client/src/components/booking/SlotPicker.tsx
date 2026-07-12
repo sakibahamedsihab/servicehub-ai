@@ -13,6 +13,8 @@ interface Slot {
   available: boolean;
 }
 
+import toast from "react-hot-toast";
+
 export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
   const router = useRouter();
   const [date, setDate] = useState("");
@@ -43,7 +45,9 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
 
   const handleBooking = async () => {
     if (!date || !selectedSlot) {
-      setError("Please select a date and a time slot.");
+      const msg = "Please select a date and a time slot.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
     setBookingLoading(true);
@@ -52,9 +56,18 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
     try {
       await http.post("/api/bookings", { serviceId, vendorId, date, slot: selectedSlot });
       setSuccess("Booking requested successfully!");
+      toast.success("Booking requested successfully!");
       setTimeout(() => router.push("/dashboard/bookings"), 1500);
     } catch (err: any) {
-      setError(err.message || "Failed to book. Please make sure you are signed in as a customer.");
+      let msg = err.message || "Failed to book. Please make sure you are signed in.";
+      
+      // Rewrite technical role errors to plain english
+      if (msg.includes("Access restricted to roles: user, customer")) {
+        msg = "Vendors cannot book services. Please log in with a customer account to make a booking.";
+      }
+      
+      setError(msg);
+      toast.error(msg);
     } finally {
       setBookingLoading(false);
     }
