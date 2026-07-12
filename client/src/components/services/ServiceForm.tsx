@@ -65,54 +65,54 @@ export default function ServiceForm({ onServiceCreated }: { onServiceCreated?: (
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-2xl space-y-4 shadow-sm">
-      <h3 className="font-bold text-lg text-zinc-900 dark:text-zinc-100">Add New Service</h3>
+    <form onSubmit={handleSubmit} className="bg-white border border-zinc-200 p-6 rounded-2xl space-y-4">
+      <h3 className="font-bold text-lg text-zinc-900">Add New Service</h3>
       
       {error && (
-        <div className="p-3 bg-red-100 dark:bg-red-900/30 text-red-650 dark:text-red-400 text-xs rounded-lg">
+        <div className="p-3 bg-red-100 border border-red-200 text-red-650 text-xs rounded-lg font-semibold">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="p-3 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-650 dark:text-emerald-400 text-xs rounded-lg">
+        <div className="p-3 bg-emerald-100 border border-emerald-250 text-emerald-650 text-xs rounded-lg font-semibold">
           {success}
         </div>
       )}
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">Service Title *</label>
+          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Service Title *</label>
           <input
             type="text"
             placeholder="e.g. Sofa Deep Cleaning"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
-            className="w-full text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-850 px-3 py-2 text-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">Price ($) *</label>
+          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Price ($) *</label>
           <input
             type="number"
             placeholder="45"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             required
-            className="w-full text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-850 px-3 py-2 text-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
           />
         </div>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">Category *</label>
+          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Category *</label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             required
-            className="w-full text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-850 px-3 py-2 text-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
           >
             <option value="">Select Category</option>
             {categories.map((cat, idx) => (
@@ -121,32 +121,32 @@ export default function ServiceForm({ onServiceCreated }: { onServiceCreated?: (
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">Image URL (Optional)</label>
+          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Image URL (Optional)</label>
           <input
             type="url"
             placeholder="https://example.com/image.jpg"
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
-            className="w-full text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-850 px-3 py-2 text-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">Description</label>
+        <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Description</label>
         <textarea
           rows={3}
           placeholder="Describe your service offerings..."
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="w-full text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-850 px-3 py-2 text-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg text-sm transition"
+        className="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-2.5 rounded-lg text-xs transition uppercase tracking-wider cursor-pointer"
       >
         {loading ? "Adding Service..." : "Add Service"}
       </button>

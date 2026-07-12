@@ -37,48 +37,48 @@ export default function BookingRequestCard({ booking }: { booking: BookingProps 
   const getStatusColor = (currentStatus: string) => {
     switch (currentStatus) {
       case "pending":
-        return "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400";
+        return "bg-amber-50 text-amber-800 border border-amber-200/50";
       case "confirmed":
-        return "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400";
+        return "bg-red-50 text-red-650 border border-red-200/50";
       case "completed":
-        return "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400";
+        return "bg-zinc-900 text-white font-bold border border-zinc-950";
       case "cancelled":
-        return "bg-zinc-100 text-zinc-650 dark:bg-zinc-800 dark:text-zinc-400";
+        return "bg-zinc-100 text-zinc-500 border border-zinc-200";
       case "rejected":
-        return "bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400";
+        return "bg-zinc-50 text-zinc-400 border border-zinc-200 line-through";
       default:
-        return "bg-zinc-100 text-zinc-850 dark:bg-zinc-800 dark:text-zinc-200";
+        return "bg-zinc-55 bg-zinc-50 text-zinc-700 border border-zinc-200";
     }
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-2xl shadow-sm space-y-4">
+    <div className="bg-white border border-zinc-200 p-6 rounded-2xl shadow-sm space-y-4">
       <div className="flex justify-between items-start">
         <div>
-          <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block">Booking ID</span>
-          <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 block truncate max-w-[150px]">{booking._id}</span>
+          <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">Booking ID</span>
+          <span className="text-xs font-semibold text-zinc-700 block truncate max-w-[150px]">{booking._id}</span>
         </div>
         <span className={`text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${getStatusColor(status)}`}>
           {status}
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 border-t border-b border-zinc-100 dark:border-zinc-800/80 py-3 text-xs">
+      <div className="grid grid-cols-2 gap-4 border-t border-b border-zinc-100 py-3 text-xs">
         <div>
-          <span className="text-zinc-450 dark:text-zinc-500 block mb-0.5">Date</span>
-          <span className="font-bold text-zinc-800 dark:text-zinc-200">{booking.date}</span>
+          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-0.5">Date</span>
+          <span className="font-bold text-zinc-800">{booking.date}</span>
         </div>
         <div>
-          <span className="text-zinc-450 dark:text-zinc-500 block mb-0.5">Time Slot</span>
-          <span className="font-bold text-zinc-800 dark:text-zinc-200">{booking.slot}</span>
+          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-0.5">Time Slot</span>
+          <span className="font-bold text-zinc-800">{booking.slot}</span>
         </div>
         <div>
-          <span className="text-zinc-450 dark:text-zinc-500 block mb-0.5">Service ID</span>
-          <span className="font-bold text-zinc-800 dark:text-zinc-250 truncate block max-w-[100px]">{booking.serviceId}</span>
+          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-0.5">Service ID</span>
+          <span className="font-bold text-zinc-650 truncate block max-w-[100px]">{booking.serviceId}</span>
         </div>
         <div>
-          <span className="text-zinc-450 dark:text-zinc-500 block mb-0.5">Customer ID</span>
-          <span className="font-bold text-zinc-800 dark:text-zinc-250 truncate block max-w-[100px]">{booking.customerId}</span>
+          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-0.5">Customer ID</span>
+          <span className="font-bold text-zinc-650 truncate block max-w-[100px]">{booking.customerId}</span>
         </div>
       </div>
 
@@ -87,16 +87,16 @@ export default function BookingRequestCard({ booking }: { booking: BookingProps 
           <button
             disabled={loading !== null}
             onClick={() => handleUpdateStatus("confirmed")}
-            className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-1.5 rounded-lg text-xs transition cursor-pointer"
+            className="flex-1 bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-2 rounded-lg text-[10px] uppercase tracking-wider transition cursor-pointer"
           >
-            {loading === "confirmed" ? "Approving..." : "Approve"}
+            {loading === "confirmed" ? "..." : "Approve"}
           </button>
           <button
             disabled={loading !== null}
             onClick={() => handleUpdateStatus("rejected")}
-            className="flex-1 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold py-1.5 rounded-lg text-xs transition cursor-pointer"
+            className="flex-1 border border-zinc-300 hover:bg-zinc-50 text-zinc-700 font-bold py-2 rounded-lg text-[10px] uppercase tracking-wider transition cursor-pointer"
           >
-            {loading === "rejected" ? "Rejecting..." : "Reject"}
+            {loading === "rejected" ? "..." : "Reject"}
           </button>
         </div>
       )}
@@ -106,9 +106,9 @@ export default function BookingRequestCard({ booking }: { booking: BookingProps 
           <button
             disabled={loading !== null}
             onClick={() => handleUpdateStatus("completed")}
-            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-1.5 rounded-lg text-xs transition cursor-pointer"
+            className="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-2 rounded-lg text-[10px] uppercase tracking-wider transition cursor-pointer"
           >
-            {loading === "completed" ? "Completing..." : "Mark Completed"}
+            {loading === "completed" ? "..." : "Mark Completed"}
           </button>
         </div>
       )}

@@ -40,37 +40,37 @@ export default function VendorVerifyToggle({ initialVendors }: { initialVendors:
 
   if (vendors.length === 0) {
     return (
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 rounded-2xl text-center text-zinc-500 text-sm">
+      <div className="bg-white border border-zinc-200 p-8 rounded-2xl text-center text-zinc-500 text-sm">
         No registered vendors found.
       </div>
     );
   }
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
-      <table className="min-w-full divide-y divide-zinc-200 dark:divide-zinc-800 text-left text-xs">
-        <thead className="bg-zinc-50 dark:bg-zinc-850/50 uppercase tracking-wider font-bold text-zinc-500">
+    <div className="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-sm">
+      <table className="min-w-full divide-y divide-zinc-200 text-left text-xs">
+        <thead className="bg-zinc-50 uppercase tracking-wider font-bold text-zinc-500 text-[10px]">
           <tr>
-            <th className="px-6 py-3">Business Name</th>
-            <th className="px-6 py-3">Phone</th>
-            <th className="px-6 py-3">Address</th>
-            <th className="px-6 py-3">Status</th>
-            <th className="px-6 py-3 text-right">Actions</th>
+            <th className="px-6 py-4">Business Name</th>
+            <th className="px-6 py-4">Phone</th>
+            <th className="px-6 py-4">Address</th>
+            <th className="px-6 py-4">Status</th>
+            <th className="px-6 py-4 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-zinc-150 dark:divide-zinc-800 text-zinc-700 dark:text-zinc-300">
+        <tbody className="divide-y divide-zinc-100 text-zinc-700">
           {vendors.map((v) => (
-            <tr key={v._id}>
-              <td className="px-6 py-4 font-bold text-zinc-900 dark:text-white">{v.businessName}</td>
+            <tr key={v._id} className="hover:bg-zinc-50/50 transition">
+              <td className="px-6 py-4 font-bold text-zinc-900">{v.businessName}</td>
               <td className="px-6 py-4">{v.phone}</td>
               <td className="px-6 py-4 max-w-xs truncate">{v.address}</td>
               <td className="px-6 py-4">
                 {v.isVerified ? (
-                  <span className="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full dark:bg-emerald-900/30 dark:text-emerald-400">
+                  <span className="bg-red-50 text-red-650 text-[10px] font-bold px-2.5 py-1 rounded-full border border-red-200/50 uppercase tracking-wider">
                     Verified
                   </span>
                 ) : (
-                  <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full dark:bg-amber-900/30 dark:text-amber-400">
+                  <span className="bg-amber-50 text-amber-800 text-[10px] font-bold px-2.5 py-1 rounded-full border border-amber-200/50 uppercase tracking-wider">
                     Pending Review
                   </span>
                 )}
@@ -79,13 +79,13 @@ export default function VendorVerifyToggle({ initialVendors }: { initialVendors:
                 <button
                   disabled={loadingId === v._id}
                   onClick={() => handleToggleVerify(v._id, v.isVerified)}
-                  className={`text-xs font-semibold px-3 py-1 rounded transition cursor-pointer ${
+                  className={`text-[10px] font-bold px-3 py-1.5 rounded-lg transition uppercase tracking-wider cursor-pointer ${
                     v.isVerified
-                      ? "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
-                      : "bg-indigo-600 hover:bg-indigo-700 text-white"
+                      ? "border border-zinc-300 hover:bg-zinc-50 text-zinc-700"
+                      : "bg-zinc-900 hover:bg-zinc-800 text-white"
                   }`}
                 >
-                  {loadingId === v._id ? "Updating..." : v.isVerified ? "Revoke Verify" : "Verify Pro"}
+                  {loadingId === v._id ? "..." : v.isVerified ? "Revoke Verify" : "Verify Pro"}
                 </button>
               </td>
             </tr>

@@ -31,7 +31,7 @@ export default function ServiceList({ initialServices }: { initialServices: Serv
 
   if (services.length === 0) {
     return (
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-205 dark:border-zinc-800 p-8 rounded-2xl text-center text-zinc-500 text-sm">
+      <div className="bg-white border border-zinc-200 p-8 rounded-2xl text-center text-zinc-500 text-sm">
         No services listed yet. Add one using the form above!
       </div>
     );
@@ -40,19 +40,19 @@ export default function ServiceList({ initialServices }: { initialServices: Serv
   return (
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {services.map((s) => (
-        <div key={s._id} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 rounded-2xl flex flex-col justify-between gap-4">
-          <div className="space-y-1">
-            <span className="inline-block bg-indigo-50 dark:bg-indigo-950/20 text-indigo-600 dark:text-indigo-400 text-[10px] font-bold uppercase px-2 py-0.5 rounded">
+        <div key={s._id} className="bg-white border border-zinc-200 p-5 rounded-2xl flex flex-col justify-between gap-4">
+          <div className="space-y-1.5">
+            <span className="inline-block bg-red-50 text-red-650 text-[10px] font-bold uppercase px-2 py-0.5 rounded tracking-wider">
               {s.category}
             </span>
-            <h4 className="font-bold text-zinc-900 dark:text-white line-clamp-1">{s.title}</h4>
+            <h4 className="font-bold text-zinc-900 line-clamp-1">{s.title}</h4>
             <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed">{s.description || "No description."}</p>
           </div>
-          <div className="flex justify-between items-center pt-3 border-t border-zinc-100 dark:border-zinc-850">
-            <span className="font-bold text-zinc-900 dark:text-white">${s.price}</span>
+          <div className="flex justify-between items-center pt-3 border-t border-zinc-100">
+            <span className="font-black text-red-650">${s.price}</span>
             <button
               onClick={() => handleDelete(s._id)}
-              className="text-red-650 hover:text-red-700 text-xs font-semibold cursor-pointer"
+              className="text-red-655 hover:text-red-700 text-xs font-bold uppercase tracking-wider hover:underline cursor-pointer"
             >
               Delete
             </button>

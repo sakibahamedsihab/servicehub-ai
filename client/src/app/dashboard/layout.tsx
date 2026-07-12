@@ -25,7 +25,7 @@ export default async function DashboardLayout({
         <div className="space-y-1">
           <p className="text-zinc-400 text-xs font-semibold uppercase tracking-wider">Account</p>
           <p className="font-bold text-sm text-zinc-850 dark:text-zinc-100 truncate">{session.user.name}</p>
-          <span className="inline-block bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded border border-indigo-500/20">
+          <span className="inline-block bg-red-50 dark:bg-red-950/20 text-red-650 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded border border-red-500/25">
             {role}
           </span>
         </div>
@@ -34,24 +34,24 @@ export default async function DashboardLayout({
           <p className="text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-2">Navigation</p>
           {role === "vendor" && (
             <>
-              <Link href="/dashboard/services" className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-450 hover:bg-zinc-50 dark:hover:bg-zinc-850/50 py-2 px-3 rounded-lg font-semibold text-sm transition">
+              <Link href="/dashboard/services" className="text-zinc-600 dark:text-zinc-400 hover:text-red-650 hover:bg-zinc-50 py-2 px-3 rounded-lg font-semibold text-sm transition">
                 Manage Services
               </Link>
-              <Link href="/dashboard/availability" className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-450 hover:bg-zinc-50 dark:hover:bg-zinc-850/50 py-2 px-3 rounded-lg font-semibold text-sm transition">
+              <Link href="/dashboard/availability" className="text-zinc-600 dark:text-zinc-400 hover:text-red-650 hover:bg-zinc-50 py-2 px-3 rounded-lg font-semibold text-sm transition">
                 Configure Slots
               </Link>
-              <Link href="/dashboard/booking-requests" className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-450 hover:bg-zinc-50 dark:hover:bg-zinc-850/50 py-2 px-3 rounded-lg font-semibold text-sm transition">
+              <Link href="/dashboard/booking-requests" className="text-zinc-600 dark:text-zinc-400 hover:text-red-650 hover:bg-zinc-50 py-2 px-3 rounded-lg font-semibold text-sm transition">
                 Booking Requests
               </Link>
             </>
           )}
           {role === "user" && (
-            <Link href="/dashboard/bookings" className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-450 hover:bg-zinc-50 dark:hover:bg-zinc-850/50 py-2 px-3 rounded-lg font-semibold text-sm transition">
+            <Link href="/dashboard/bookings" className="text-zinc-600 dark:text-zinc-400 hover:text-red-650 hover:bg-zinc-50 py-2 px-3 rounded-lg font-semibold text-sm transition">
               My Bookings
             </Link>
           )}
           {role === "admin" && (
-            <Link href="/dashboard/admin" className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-450 hover:bg-zinc-50 dark:hover:bg-zinc-850/50 py-2 px-3 rounded-lg font-semibold text-sm transition">
+            <Link href="/dashboard/admin" className="text-zinc-600 dark:text-zinc-400 hover:text-red-650 hover:bg-zinc-50 py-2 px-3 rounded-lg font-semibold text-sm transition">
               Admin Moderation
             </Link>
           )}
