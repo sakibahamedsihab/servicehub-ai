@@ -1,4 +1,4 @@
-import Image from "next/image";
+"use client";
 import Link from "next/link";
 
 export default function Home() {
@@ -12,9 +12,9 @@ export default function Home() {
   ];
 
   const featuredServices = [
-    { title: "Deep Home Disinfection Service", vendor: "Sparkle Cleaners Ltd.", price: 49, rating: 4.8, reviews: 92, image: "/public/vercel.svg", category: "Home Cleaning" },
-    { title: "Smart TV & AC Maintenance", vendor: "FixIt Pro Services", price: 35, rating: 4.9, reviews: 143, image: "/public/vercel.svg", category: "Appliance Repair" },
-    { title: "Executive Men's Grooming Package", vendor: "The Royal Salon", price: 25, rating: 4.7, reviews: 76, image: "/public/vercel.svg", category: "Personal Grooming" },
+    { title: "Deep Home Disinfection Service", vendor: "Sparkle Cleaners Ltd.", price: 49, rating: 4.8, reviews: 92, image: "/vercel.svg", category: "Home Cleaning" },
+    { title: "Smart TV & AC Maintenance", vendor: "FixIt Pro Services", price: 35, rating: 4.9, reviews: 143, image: "/vercel.svg", category: "Appliance Repair" },
+    { title: "Executive Men's Grooming Package", vendor: "The Royal Salon", price: 25, rating: 4.7, reviews: 76, image: "/vercel.svg", category: "Personal Grooming" },
   ];
 
   const stats = [
