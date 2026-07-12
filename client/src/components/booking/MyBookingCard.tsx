@@ -5,12 +5,15 @@ import { useRouter } from "next/navigation";
 
 interface BookingProps {
   _id: string;
-  serviceId: string;
-  customerId: string;
-  vendorId: string;
   date: string;
   slot: string;
   status: string;
+  service?: {
+    title: string;
+  };
+  vendor?: {
+    name: string;
+  };
 }
 
 const STATUS_STYLES: Record<string, { bg: string; color: string; border: string }> = {
@@ -61,18 +64,25 @@ export default function MyBookingCard({ booking }: { booking: BookingProps }) {
       </div>
 
       {/* Body */}
-      <div className="p-5 grid grid-cols-2 gap-4">
-        {[
-          { label: "Date", value: booking.date },
-          { label: "Time Slot", value: booking.slot },
-          { label: "Service ID", value: `…${booking.serviceId.slice(-6)}` },
-          { label: "Vendor ID", value: `…${booking.vendorId.slice(-6)}` },
-        ].map((item, i) => (
-          <div key={i}>
-            <p className="cl-label">{item.label}</p>
-            <p className="text-sm font-semibold" style={{ color: "var(--cl-text)" }}>{item.value}</p>
-          </div>
-        ))}
+      <div className="p-5 space-y-4">
+        <div>
+          <p className="cl-label">Service</p>
+          <p className="text-base font-semibold" style={{ color: "var(--cl-text)" }}>
+            {booking.service?.title || "Unknown Service"}
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-4 pt-2">
+          {[
+            { label: "Date", value: booking.date },
+            { label: "Time Slot", value: booking.slot },
+            { label: "Provider", value: booking.vendor?.name || "Unknown Vendor" },
+          ].map((item, i) => (
+            <div key={i}>
+              <p className="cl-label">{item.label}</p>
+              <p className="text-sm font-semibold truncate" style={{ color: "var(--cl-text)" }}>{item.value}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       {["pending", "confirmed"].includes(status) && (

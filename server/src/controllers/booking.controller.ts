@@ -53,9 +53,13 @@ export const createBooking = async (req: Request, res: Response) => {
 export const getMyBookings = async (req: Request, res: Response) => {
   try {
     const userId = (req as any).user.id;
-    const bookings = await bookingsCollection
-      .find({ customerId: new ObjectId(userId) })
-      .toArray();
+    const bookings = await bookingsCollection.aggregate([
+      { $match: { customerId: new ObjectId(userId) } },
+      { $lookup: { from: "services", localField: "serviceId", foreignField: "_id", as: "service" } },
+      { $unwind: { path: "$service", preserveNullAndEmptyArrays: true } },
+      { $lookup: { from: "user", localField: "vendorId", foreignField: "_id", as: "vendor" } },
+      { $unwind: { path: "$vendor", preserveNullAndEmptyArrays: true } }
+    ]).toArray();
     res.status(200).json({ success: true, data: bookings });
   } catch (error) {
     console.error("Error fetching my bookings:", error);
@@ -67,9 +71,13 @@ export const getMyBookings = async (req: Request, res: Response) => {
 export const getVendorBookings = async (req: Request, res: Response) => {
   try {
     const userId = (req as any).user.id;
-    const bookings = await bookingsCollection
-      .find({ vendorId: new ObjectId(userId) })
-      .toArray();
+    const bookings = await bookingsCollection.aggregate([
+      { $match: { vendorId: new ObjectId(userId) } },
+      { $lookup: { from: "services", localField: "serviceId", foreignField: "_id", as: "service" } },
+      { $unwind: { path: "$service", preserveNullAndEmptyArrays: true } },
+      { $lookup: { from: "user", localField: "customerId", foreignField: "_id", as: "customer" } },
+      { $unwind: { path: "$customer", preserveNullAndEmptyArrays: true } }
+    ]).toArray();
     res.status(200).json({ success: true, data: bookings });
   } catch (error) {
     console.error("Error fetching vendor bookings:", error);

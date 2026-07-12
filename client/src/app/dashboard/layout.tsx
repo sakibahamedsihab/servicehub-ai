@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import SidebarNav from "@/components/dashboard/SidebarNav";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -25,12 +26,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <div className="flex flex-1" style={{ background: "var(--cl-bg)", minHeight: "calc(100vh - 7rem)" }}>
       {/* Sidebar */}
       <aside
-        className="w-56 flex-shrink-0 flex flex-col"
+        className="w-64 flex-shrink-0 flex flex-col"
         style={{ background: "var(--cl-surface)", borderRight: "1px solid var(--cl-border)" }}
       >
         {/* User info */}
         <div
-          className="px-5 py-5 space-y-2"
+          className="px-6 py-6 space-y-2"
           style={{ borderBottom: "1px solid var(--cl-border)" }}
         >
           <p className="cl-label">Account</p>
@@ -44,33 +45,21 @@ export default async function DashboardLayout({ children }: { children: React.Re
             {session.user.email}
           </p>
           <span
-            className="cl-badge cl-badge-accent mt-1"
+            className="cl-badge cl-badge-accent mt-2"
             style={{ display: "inline-block" }}
           >
-            {role}
+            {role.toUpperCase()}
           </span>
         </div>
 
         {/* Navigation */}
-        <nav className="px-3 py-4 flex-grow space-y-0.5">
-          <p className="cl-label px-2 mb-3">Navigation</p>
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="flex items-center px-2 py-2 text-xs font-medium transition-colors"
-              style={{ color: "var(--cl-text-muted)" }}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <SidebarNav links={navLinks} />
 
         {/* Footer */}
-        <div className="px-5 py-4" style={{ borderTop: "1px solid var(--cl-border)" }}>
+        <div className="px-6 py-5" style={{ borderTop: "1px solid var(--cl-border)" }}>
           <Link
             href="/"
-            className="text-xs transition-colors"
+            className="text-xs transition-colors hover:underline"
             style={{ color: "var(--cl-text-subtle)" }}
           >
             ← Back to site
@@ -79,7 +68,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       </aside>
 
       {/* Main content */}
-      <main className="flex-grow p-8 overflow-y-auto">
+      <main className="flex-grow p-10 overflow-y-auto max-w-7xl mx-auto w-full">
         {children}
       </main>
     </div>
