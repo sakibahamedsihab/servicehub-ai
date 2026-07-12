@@ -7,4 +7,4 @@ if (!uri) {
 
 export const client = new MongoClient(uri);
 export const clientPromise = client.connect();
-export const db = client.db("servicehub_app");
+export const db = client.db("servicehub_db");

@@ -18,25 +18,24 @@ export default function RegisterForm() {
     setError("");
 
     try {
-      // Step 1: sign up without role (Better Auth admin plugin blocks client-set roles)
+      // Step 1: create account (role not passed — admin plugin blocks it)
       const response = await authClient.signUp.email({ email, password, name });
 
-      if (response.error) {
+      if (response?.error) {
         setError(response.error.message || "Failed to register.");
         return;
       }
 
-      // Step 2: if vendor was selected, set role via secure server-side API route
+      // Step 2: if vendor, update role via secure server route using direct DB write
       if (role === "vendor") {
         const roleRes = await fetch("/api/set-role", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ role: "vendor" }),
+          credentials: "include", // send session cookie
         });
-
         if (!roleRes.ok) {
-          // Role setting failed — still redirect but warn
-          console.warn("Could not set vendor role. Defaulting to customer.");
+          console.warn("Vendor role could not be set, defaulting to customer.");
         }
       }
 

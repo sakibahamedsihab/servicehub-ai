@@ -15,7 +15,7 @@ async function seed() {
   try {
     await client.connect();
     console.log("Connected to MongoDB database.");
-    const db = client.db();
+    const db = client.db("servicehub_db");
 
     const usersCol = db.collection("user");
     const sessionCol = db.collection("session");
@@ -105,7 +105,8 @@ async function seed() {
         title: "Smart Home Smart Hub Setup",
         category: "IT & Tech Support",
         price: 75,
-        description: "Complete installation and synchronization of Google Home, Amazon Alexa, and smart switches.",
+        description:
+          "Complete installation and synchronization of Google Home, Amazon Alexa, and smart switches.",
         vendorId: vendorUserId,
         isActive: true,
         createdAt: new Date(),
@@ -115,7 +116,8 @@ async function seed() {
         title: "AC Central Duct Cleaning",
         category: "Appliance Repair",
         price: 120,
-        description: "Professional cleaning of HVAC filters, ducts, and air quality restoration.",
+        description:
+          "Professional cleaning of HVAC filters, ducts, and air quality restoration.",
         vendorId: vendorUserId,
         isActive: true,
         createdAt: new Date(),
