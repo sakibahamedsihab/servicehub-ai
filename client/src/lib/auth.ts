@@ -1,12 +1,21 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { clientPromise } from "./mongo.js";
+import { db } from "./mongo.js";
 import { admin, jwt } from "better-auth/plugins";
 
 export const auth = betterAuth({
-  database: mongodbAdapter(clientPromise),
+  database: mongodbAdapter(db),
   emailAndPassword: {
     enabled: true,
+  },
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "user",
+      },
+    },
   },
   plugins: [
     admin(),

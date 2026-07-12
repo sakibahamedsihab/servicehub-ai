@@ -22,9 +22,8 @@ export default function RegisterForm() {
         email,
         password,
         name,
-        // The role metadata is automatically passed and written to the database model
         role,
-      });
+      } as any);
 
       if (response.error) {
         setError(response.error.message || "Failed to register");
