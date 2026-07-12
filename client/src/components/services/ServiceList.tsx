@@ -1,7 +1,5 @@
 "use client";
-import { useState } from "react";
 import { http } from "@/lib/http";
-import { useRouter } from "next/navigation";
 
 interface Service {
   _id: string;
@@ -11,16 +9,21 @@ interface Service {
   description?: string;
 }
 
-export default function ServiceList({ initialServices }: { initialServices: Service[] }) {
-  const router = useRouter();
-  const [services, setServices] = useState(initialServices);
+export default function ServiceList({ 
+  services, 
+  setServices,
+  onEdit
+}: { 
+  services: Service[], 
+  setServices: (s: Service[]) => void,
+  onEdit: (s: Service) => void
+}) {
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this service?")) return;
     try {
       await http.delete(`/api/services/${id}`);
       setServices(services.filter((s) => s._id !== id));
-      router.refresh();
     } catch {
       alert("Failed to delete service.");
     }
@@ -29,16 +32,18 @@ export default function ServiceList({ initialServices }: { initialServices: Serv
   if (services.length === 0) {
     return (
       <div
-        className="py-12 text-center"
-        style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)", color: "var(--cl-text-muted)" }}
+        className="py-16 text-center mt-6"
+        style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}
       >
-        <p className="text-sm">No services yet. Add one above.</p>
+        <p className="text-sm" style={{ color: "var(--cl-text-muted)" }}>
+          You haven't listed any services yet.
+        </p>
       </div>
     );
   }
 
   return (
-    <div style={{ border: "1px solid var(--cl-border)" }}>
+    <div style={{ border: "1px solid var(--cl-border)", marginTop: "24px" }}>
       {/* Table header */}
       <div
         className="grid grid-cols-12 gap-4 px-5 py-3 text-xs font-semibold uppercase tracking-wider"
@@ -71,10 +76,17 @@ export default function ServiceList({ initialServices }: { initialServices: Serv
           <div className="col-span-2">
             <span className="font-bold text-sm" style={{ color: "var(--cl-accent)" }}>${s.price}</span>
           </div>
-          <div className="col-span-2 flex justify-end">
+          <div className="col-span-2 flex justify-end gap-3">
+            <button
+              onClick={() => onEdit(s)}
+              className="text-xs font-semibold uppercase tracking-wider transition-colors hover:underline"
+              style={{ color: "var(--cl-text)", background: "none", border: "none" }}
+            >
+              Edit
+            </button>
             <button
               onClick={() => handleDelete(s._id)}
-              className="text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer hover:underline"
+              className="text-xs font-semibold uppercase tracking-wider transition-colors hover:underline"
               style={{ color: "#C0392B", background: "none", border: "none" }}
             >
               Delete

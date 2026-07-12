@@ -1,8 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import ServiceForm from "@/components/services/ServiceForm";
-import ServiceList from "@/components/services/ServiceList";
+import ManageServicesClient from "@/components/services/ManageServicesClient";
 
 export default async function VendorServicesPage() {
   const session = await auth.api.getSession({
@@ -35,18 +34,6 @@ export default async function VendorServicesPage() {
   }
 
   return (
-    <div className="space-y-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold text-zinc-900 dark:text-white">My Services</h1>
-        <p className="text-zinc-500 text-sm">Add or delete services offered by your business.</p>
-      </div>
-
-      <ServiceForm />
-
-      <div className="space-y-4">
-        <h3 className="font-bold text-lg text-zinc-900 dark:text-white">Active Service Listings</h3>
-        <ServiceList initialServices={services} />
-      </div>
-    </div>
+    <ManageServicesClient initialServices={services} />
   );
 }

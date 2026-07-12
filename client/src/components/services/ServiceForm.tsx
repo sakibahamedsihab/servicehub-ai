@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { http } from "@/lib/http";
 import { useRouter } from "next/navigation";
 
@@ -16,15 +16,30 @@ interface Service {
   description?: string;
 }
 
-export default function ServiceForm({ onCreated }: { onCreated?: () => void }) {
+export default function ServiceForm({ 
+  onSuccess,
+  initialData 
+}: { 
+  onSuccess?: () => void,
+  initialData?: Service
+}) {
   const router = useRouter();
-  const [title, setTitle] = useState("");
-  const [price, setPrice] = useState("");
-  const [category, setCategory] = useState("");
-  const [description, setDescription] = useState("");
+  const [title, setTitle] = useState(initialData?.title || "");
+  const [price, setPrice] = useState(initialData?.price?.toString() || "");
+  const [category, setCategory] = useState(initialData?.category || "");
+  const [description, setDescription] = useState(initialData?.description || "");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    if (initialData) {
+      setTitle(initialData.title);
+      setPrice(initialData.price.toString());
+      setCategory(initialData.category);
+      setDescription(initialData.description || "");
+    }
+  }, [initialData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,13 +51,21 @@ export default function ServiceForm({ onCreated }: { onCreated?: () => void }) {
     setError("");
     setSuccess("");
     try {
-      await http.post("/api/services", { title, price: Number(price), category, description });
-      setSuccess("Service created successfully.");
-      setTitle(""); setPrice(""); setCategory(""); setDescription("");
-      if (onCreated) onCreated();
-      else router.refresh();
+      if (initialData) {
+        await http.patch(`/api/services/${initialData._id}`, { title, price: Number(price), category, description });
+        setSuccess("Service updated successfully.");
+      } else {
+        await http.post("/api/services", { title, price: Number(price), category, description });
+        setSuccess("Service created successfully.");
+      }
+      
+      if (onSuccess) {
+        onSuccess();
+      } else {
+        router.refresh();
+      }
     } catch (err: any) {
-      setError(err.message || "Failed to create service.");
+      setError(err.message || "Failed to save service.");
     } finally {
       setLoading(false);
     }
@@ -52,11 +75,11 @@ export default function ServiceForm({ onCreated }: { onCreated?: () => void }) {
     <form
       onSubmit={handleSubmit}
       className="p-6 space-y-5"
-      style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}
     >
       <div>
-        <p className="font-semibold text-sm mb-1" style={{ color: "var(--cl-text)" }}>Add New Service</p>
-        <p className="text-xs" style={{ color: "var(--cl-text-muted)" }}>Fill in the details to list a new service.</p>
+        <p className="font-semibold text-sm mb-1" style={{ color: "var(--cl-text)" }}>
+          {initialData ? "Edit Service details" : "Fill in the details to list a new service."}
+        </p>
       </div>
 
       {error && (
@@ -103,7 +126,7 @@ export default function ServiceForm({ onCreated }: { onCreated?: () => void }) {
         className="cl-btn-primary w-full text-center"
         style={{ display: "block", opacity: loading ? 0.7 : 1 }}
       >
-        {loading ? "Adding…" : "Add Service"}
+        {loading ? "Saving…" : initialData ? "Save Changes" : "Add Service"}
       </button>
     </form>
   );
