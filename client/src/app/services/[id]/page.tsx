@@ -11,66 +11,110 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   let service = null;
   try {
-    const res = await fetch(`${BACKEND_URL}/api/services/${id}`, {
-      cache: "no-store",
-    });
+    const res = await fetch(`${BACKEND_URL}/api/services/${id}`, { cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
       service = data.success ? data.data : null;
     }
-  } catch (error) {
-    console.error("Error fetching service details:", error);
+  } catch {
+    // service remains null, handled below
   }
 
   if (!service) {
     return (
-      <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-4">
-        <span className="text-5xl">⚠️</span>
-        <h2 className="text-2xl font-bold">Service Not Found</h2>
-        <p className="text-zinc-500">The service you are looking for does not exist or has been removed.</p>
-        <Link href="/services" className="inline-block bg-zinc-900 text-white px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition">
-          Back to Registry
-        </Link>
+      <div
+        className="flex-grow flex items-center justify-center px-6 py-24 text-center"
+        style={{ background: "var(--cl-bg)" }}
+      >
+        <div>
+          <p className="text-3xl mb-4">⚠️</p>
+          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--cl-text)" }}>Service not found</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--cl-text-muted)" }}>This service may have been removed.</p>
+          <Link href="/services" className="cl-btn-primary">← Back to Services</Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <Link href="/services" className="text-red-650 hover:text-red-700 text-sm font-semibold mb-6 inline-block">
-        &larr; Back to Services
-      </Link>
-      <div className="grid md:grid-cols-3 gap-12 items-start">
-        <div className="md:col-span-2 space-y-6">
-          <div className="h-64 bg-red-50/30 rounded-3xl flex items-center justify-center text-7xl relative border border-zinc-200">
-            <span>🛠️</span>
-            <span className="absolute top-6 left-6 bg-red-650 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
-              {service.category}
-            </span>
-          </div>
-          <div className="space-y-2">
-            <h1 className="text-3xl md:text-5xl font-black tracking-tight text-zinc-900">
-              {service.title}
-            </h1>
-            <div className="flex gap-4 items-center text-xs text-zinc-400 font-bold uppercase tracking-wider">
-              <span>Vendor ID: {service.vendorId}</span>
-            </div>
-          </div>
-          <div className="bg-white p-6 rounded-2xl border border-zinc-200 space-y-4">
-            <h3 className="font-bold text-lg text-zinc-900">Service Description</h3>
-            <p className="text-zinc-650 text-sm leading-relaxed whitespace-pre-wrap">
-              {service.description || "No description provided for this service."}
-            </p>
-          </div>
+    <div style={{ background: "var(--cl-bg)" }} className="flex-grow">
+      {/* Breadcrumb */}
+      <div
+        className="px-6 py-4"
+        style={{ background: "var(--cl-surface)", borderBottom: "1px solid var(--cl-border)" }}
+      >
+        <div className="max-w-7xl mx-auto">
+          <Link
+            href="/services"
+            className="text-xs font-semibold uppercase tracking-wider transition-colors"
+            style={{ color: "var(--cl-accent)" }}
+          >
+            ← Services
+          </Link>
         </div>
-        <div className="md:col-span-1 space-y-6">
-          <div className="bg-red-50/20 border border-red-200/40 p-6 rounded-2xl flex justify-between items-center">
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid md:grid-cols-3 gap-8 items-start">
+          {/* Left: details */}
+          <div className="md:col-span-2 space-y-6">
+            {/* Hero image */}
+            <div
+              className="h-56 flex items-center justify-center text-6xl"
+              style={{
+                background: "var(--cl-accent-light)",
+                border: "1px solid var(--cl-accent-border)",
+              }}
+            >
+              🛠️
+            </div>
+
+            {/* Meta */}
             <div>
-              <span className="text-[10px] text-zinc-500 uppercase tracking-wider font-bold block mb-0.5">Service Price</span>
-              <p className="text-3xl font-black text-red-650">${service.price}</p>
+              <span className="cl-badge cl-badge-accent mb-3">{service.category}</span>
+              <h1
+                className="text-4xl font-bold mt-2 mb-2"
+                style={{ color: "var(--cl-text)", letterSpacing: "-0.02em" }}
+              >
+                {service.title}
+              </h1>
+              <p className="text-xs" style={{ color: "var(--cl-text-subtle)" }}>
+                Vendor ID: {service.vendorId}
+              </p>
+            </div>
+
+            {/* Description */}
+            <div style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}>
+              <div className="px-6 py-4" style={{ borderBottom: "1px solid var(--cl-border)" }}>
+                <p className="font-semibold text-sm" style={{ color: "var(--cl-text)" }}>About this service</p>
+              </div>
+              <div className="p-6">
+                <p className="text-sm leading-relaxed" style={{ color: "var(--cl-text-muted)" }}>
+                  {service.description || "No description provided for this service."}
+                </p>
+              </div>
             </div>
           </div>
-          <SlotPicker serviceId={service._id} vendorId={service.vendorId} />
+
+          {/* Right: price + booking */}
+          <div className="space-y-4">
+            {/* Price */}
+            <div
+              className="p-6 flex items-center justify-between"
+              style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}
+            >
+              <div>
+                <p className="cl-label mb-1">Service Price</p>
+                <p className="text-4xl font-black" style={{ color: "var(--cl-accent)", letterSpacing: "-0.03em" }}>
+                  ${service.price}
+                </p>
+              </div>
+              <span className="text-3xl">💼</span>
+            </div>
+
+            {/* SlotPicker */}
+            <SlotPicker serviceId={service._id} vendorId={service.vendorId} />
+          </div>
         </div>
       </div>
     </div>

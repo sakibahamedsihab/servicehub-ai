@@ -17,18 +17,14 @@ export default function LoginForm() {
     setError("");
 
     try {
-      const response = await authClient.signIn.email({
-        email,
-        password,
-      });
+      const response = await authClient.signIn.email({ email, password });
       if (response.error) {
-        setError(response.error.message || "Failed to sign in");
+        setError(response.error.message || "Failed to sign in.");
       } else {
         router.push("/dashboard");
         router.refresh();
       }
-    } catch (err: any) {
-      console.error(err);
+    } catch {
       setError("An unexpected error occurred. Please try again.");
     } finally {
       setLoading(false);
@@ -36,44 +32,54 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {error && (
-        <div className="p-3 bg-red-100 border border-red-200 text-red-650 text-xs rounded-lg font-semibold">
+        <div
+          className="px-4 py-3 text-xs font-medium"
+          style={{
+            background: "#FEF2F0",
+            border: "1px solid #F5C5BC",
+            color: "#C0392B",
+          }}
+        >
           {error}
         </div>
       )}
-      
-      <form onSubmit={handleSubmit} className="space-y-5">
+
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Email Address</label>
+          <label className="cl-label">Email address</label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
+            placeholder="you@example.com"
+            className="cl-input"
           />
         </div>
         <div>
-          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Password</label>
+          <label className="cl-label">Password</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
+            placeholder="••••••••"
+            className="cl-input"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-2.5 rounded-lg text-sm transition uppercase tracking-wider cursor-pointer"
+          className="cl-btn-primary w-full text-center"
+          style={{ opacity: loading ? 0.7 : 1 }}
         >
-          {loading ? "Signing in..." : "Sign In"}
+          {loading ? "Signing in…" : "Sign In"}
         </button>
       </form>
-      
-      <div className="pt-2 border-t border-zinc-100">
+
+      <div style={{ borderTop: "1px solid var(--cl-border)", paddingTop: "1.25rem" }}>
         <DemoLoginButton />
       </div>
     </div>

@@ -21,11 +21,10 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
   const [loading, setLoading] = useState(false);
   const [bookingLoading, setBookingLoading] = useState(false);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+  const [success, setSuccess] = useState("");
 
   useEffect(() => {
     if (!date) return;
-
     const fetchSlots = async () => {
       setLoading(true);
       setError("");
@@ -33,101 +32,98 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
       try {
         const res = await http.get(`/api/services/${serviceId}/slots?date=${date}`);
         setSlots(res.slots || []);
-      } catch (err: any) {
-        console.error(err);
+      } catch {
         setError("Could not load slots for this date.");
       } finally {
         setLoading(false);
       }
     };
-
     fetchSlots();
   }, [date, serviceId]);
 
   const handleBooking = async () => {
     if (!date || !selectedSlot) {
-      setError("Please select a date and an available slot.");
+      setError("Please select a date and a time slot.");
       return;
     }
-
     setBookingLoading(true);
     setError("");
-    setMessage("");
-
+    setSuccess("");
     try {
-      await http.post("/api/bookings", {
-        serviceId,
-        vendorId,
-        date,
-        slot: selectedSlot,
-      });
-
-      setMessage("Success! Your booking has been requested.");
-      setTimeout(() => {
-        router.push("/dashboard/bookings");
-      }, 1500);
+      await http.post("/api/bookings", { serviceId, vendorId, date, slot: selectedSlot });
+      setSuccess("Booking requested successfully!");
+      setTimeout(() => router.push("/dashboard/bookings"), 1500);
     } catch (err: any) {
-      console.error(err);
-      setError(err.message || "Failed to book slot. Make sure you are logged in as a customer.");
+      setError(err.message || "Failed to book. Please make sure you are signed in as a customer.");
     } finally {
       setBookingLoading(false);
     }
   };
 
   return (
-    <div className="bg-white border border-zinc-200 p-6 rounded-2xl space-y-6">
-      <h3 className="font-bold text-lg text-zinc-900">Schedule Appointment</h3>
+    <div style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}>
+      <div className="px-6 py-4" style={{ borderBottom: "1px solid var(--cl-border)" }}>
+        <p className="font-semibold text-sm" style={{ color: "var(--cl-text)" }}>Schedule Appointment</p>
+      </div>
+      <div className="p-6 space-y-5">
+        {error && (
+          <div className="px-4 py-3 text-xs" style={{ background: "#FEF2F0", border: "1px solid #F5C5BC", color: "#C0392B" }}>
+            {error}
+          </div>
+        )}
+        {success && (
+          <div className="px-4 py-3 text-xs" style={{ background: "#F0FAF4", border: "1px solid #B6E8C8", color: "#1A7A3C" }}>
+            {success}
+          </div>
+        )}
 
-      {error && (
-        <div className="p-3 bg-red-100 border border-red-200 text-red-650 text-xs rounded-lg font-semibold">
-          {error}
-        </div>
-      )}
-
-      {message && (
-        <div className="p-3 bg-emerald-100 border border-emerald-250 text-emerald-650 text-xs rounded-lg font-semibold">
-          {message}
-        </div>
-      )}
-
-      <div className="space-y-4">
-        {/* Date Selector */}
         <div>
-          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Choose Date</label>
+          <label className="cl-label">Choose date</label>
           <input
             type="date"
             min={new Date().toISOString().split("T")[0]}
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
+            className="cl-input"
           />
         </div>
 
-        {/* Time Slots grid */}
         {date && (
           <div>
-            <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-2">Available Time Slots</label>
+            <label className="cl-label">Available time slots</label>
             {loading ? (
-              <p className="text-zinc-500 text-xs">Loading available slots...</p>
+              <p className="text-xs" style={{ color: "var(--cl-text-muted)" }}>Loading slots…</p>
             ) : slots.length === 0 ? (
-              <p className="text-zinc-500 text-xs bg-zinc-50 p-4 rounded-lg border border-dashed border-zinc-300">
-                No slots configured or available for this date.
+              <p
+                className="text-xs p-4 text-center"
+                style={{ background: "var(--cl-warm-gray)", border: "1px dashed var(--cl-border-strong)", color: "var(--cl-text-muted)" }}
+              >
+                No slots available for this date.
               </p>
             ) : (
-              <div className="grid grid-cols-3 gap-2">
-                {slots.map((s, idx) => (
+              <div className="grid grid-cols-3 gap-1.5">
+                {slots.map((s, i) => (
                   <button
-                    key={idx}
+                    key={i}
                     type="button"
                     disabled={!s.available}
                     onClick={() => setSelectedSlot(s.time)}
-                    className={`py-2 px-3 rounded-lg text-xs font-bold border transition text-center cursor-pointer ${
-                      selectedSlot === s.time
-                        ? "bg-red-650 border-red-650 text-white"
-                        : s.available
-                        ? "border-zinc-300 hover:border-red-500 bg-zinc-50 text-zinc-800"
-                        : "border-zinc-100 bg-zinc-100 text-zinc-400 cursor-not-allowed line-through"
-                    }`}
+                    className="py-2 text-xs font-semibold transition-colors cursor-pointer"
+                    style={{
+                      background: selectedSlot === s.time
+                        ? "var(--cl-accent)"
+                        : !s.available
+                        ? "var(--cl-warm-gray)"
+                        : "var(--cl-surface)",
+                      color: selectedSlot === s.time
+                        ? "white"
+                        : !s.available
+                        ? "var(--cl-text-subtle)"
+                        : "var(--cl-text)",
+                      border: `1px solid ${selectedSlot === s.time ? "var(--cl-accent)" : "var(--cl-border)"}`,
+                      textDecoration: !s.available ? "line-through" : "none",
+                      cursor: !s.available ? "not-allowed" : "pointer",
+                    }}
                   >
                     {s.time}
                   </button>
@@ -136,16 +132,17 @@ export default function SlotPicker({ serviceId, vendorId }: SlotPickerProps) {
             )}
           </div>
         )}
-      </div>
 
-      <button
-        type="button"
-        disabled={bookingLoading || !date || !selectedSlot}
-        onClick={handleBooking}
-        className="w-full bg-zinc-900 hover:bg-zinc-800 disabled:bg-zinc-150 disabled:text-zinc-400 text-white font-bold py-2.5 rounded-lg text-xs transition uppercase tracking-wider shadow-md cursor-pointer"
-      >
-        {bookingLoading ? "Booking..." : "Book Appointment"}
-      </button>
+        <button
+          type="button"
+          disabled={bookingLoading || !date || !selectedSlot}
+          onClick={handleBooking}
+          className="cl-btn-primary w-full text-center"
+          style={{ opacity: !date || !selectedSlot || bookingLoading ? 0.5 : 1, display: "block" }}
+        >
+          {bookingLoading ? "Booking…" : "Confirm Booking"}
+        </button>
+      </div>
     </div>
   );
 }

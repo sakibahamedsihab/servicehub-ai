@@ -11,33 +11,50 @@ interface ServiceProps {
 
 export default function ServiceCard({ service }: { service: ServiceProps }) {
   return (
-    <div className="bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:shadow-md transition flex flex-col h-full">
-      <div className="h-44 bg-red-50/40 flex items-center justify-center text-4xl relative border-b border-zinc-100">
-        <span>🛠️</span>
-        <span className="absolute top-4 left-4 bg-red-650 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full tracking-wider">
-          {service.category}
-        </span>
+    <div
+      className="flex flex-col"
+      style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}
+    >
+      {/* Image placeholder */}
+      <div
+        className="h-36 flex items-center justify-center text-3xl"
+        style={{ background: "var(--cl-accent-light)", borderBottom: "1px solid var(--cl-accent-border)" }}
+      >
+        🛠️
       </div>
-      <div className="p-5 flex flex-col flex-grow justify-between gap-4">
-        <div className="space-y-1.5">
-          <h3 className="font-bold text-base text-zinc-900 line-clamp-1 hover:text-red-650 transition">
-            {service.title}
-          </h3>
-          <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed">
-            {service.description || "No description provided."}
-          </p>
+
+      {/* Content */}
+      <div className="p-5 flex flex-col flex-grow">
+        <span className="cl-badge cl-badge-accent mb-3">{service.category}</span>
+        <h3
+          className="font-semibold text-base mb-2 leading-snug line-clamp-2"
+          style={{ color: "var(--cl-text)" }}
+        >
+          {service.title}
+        </h3>
+        <p
+          className="text-xs leading-relaxed line-clamp-2 mb-4"
+          style={{ color: "var(--cl-text-muted)" }}
+        >
+          {service.description || "No description provided."}
+        </p>
+
+        <div
+          className="flex justify-between items-center pt-4 mt-auto"
+          style={{ borderTop: "1px solid var(--cl-border)" }}
+        >
+          <span className="text-lg font-bold" style={{ color: "var(--cl-accent)" }}>
+            ${service.price}
+          </span>
         </div>
-        <div className="space-y-3">
-          <div className="flex justify-between items-center pt-3 border-t border-zinc-100">
-            <div>
-              <span className="text-xs text-zinc-400 block uppercase font-semibold text-[10px]">Price</span>
-              <span className="text-lg font-black text-red-650">${service.price}</span>
-            </div>
-          </div>
-          <Link href={`/services/${service._id}`} className="block text-center w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-2.5 rounded-lg transition text-xs uppercase tracking-wider">
-            Book Appointment
-          </Link>
-        </div>
+
+        <Link
+          href={`/services/${service._id}`}
+          className="cl-btn-primary text-center mt-4"
+          style={{ display: "block" }}
+        >
+          Book Appointment
+        </Link>
       </div>
     </div>
   );

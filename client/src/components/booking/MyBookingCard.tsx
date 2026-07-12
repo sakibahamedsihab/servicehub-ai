@@ -13,6 +13,14 @@ interface BookingProps {
   status: string;
 }
 
+const STATUS_STYLES: Record<string, { bg: string; color: string; border: string }> = {
+  pending: { bg: "#FEF9EE", color: "#92670A", border: "#F5E4B6" },
+  confirmed: { bg: "var(--cl-accent-light)", color: "var(--cl-accent)", border: "var(--cl-accent-border)" },
+  completed: { bg: "var(--cl-text)", color: "white", border: "var(--cl-text)" },
+  cancelled: { bg: "var(--cl-warm-gray)", color: "var(--cl-text-subtle)", border: "var(--cl-border)" },
+  rejected: { bg: "var(--cl-warm-gray)", color: "var(--cl-text-subtle)", border: "var(--cl-border)" },
+};
+
 export default function MyBookingCard({ booking }: { booking: BookingProps }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -20,76 +28,69 @@ export default function MyBookingCard({ booking }: { booking: BookingProps }) {
 
   const handleCancel = async () => {
     if (!confirm("Are you sure you want to cancel this booking?")) return;
-
     setLoading(true);
     try {
       await http.patch(`/api/bookings/${booking._id}/cancel`, {});
       setStatus("cancelled");
       router.refresh();
-    } catch (error) {
-      console.error(error);
+    } catch {
       alert("Failed to cancel booking.");
     } finally {
       setLoading(false);
     }
   };
 
-  const getStatusColor = (currentStatus: string) => {
-    switch (currentStatus) {
-      case "pending":
-        return "bg-amber-50 text-amber-800 border border-amber-200/50";
-      case "confirmed":
-        return "bg-red-50 text-red-650 border border-red-200/50";
-      case "completed":
-        return "bg-zinc-900 text-white font-bold border border-zinc-950";
-      case "cancelled":
-        return "bg-zinc-100 text-zinc-500 border border-zinc-200";
-      case "rejected":
-        return "bg-zinc-50 text-zinc-400 border border-zinc-200 line-through";
-      default:
-        return "bg-zinc-55 bg-zinc-50 text-zinc-700 border border-zinc-200";
-    }
-  };
+  const st = STATUS_STYLES[status] ?? STATUS_STYLES.pending;
 
   return (
-    <div className="bg-white border border-zinc-200 p-6 rounded-2xl shadow-sm space-y-4">
-      <div className="flex justify-between items-start">
-        <div>
-          <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">Booking ID</span>
-          <span className="text-xs font-semibold text-zinc-700 block truncate max-w-[150px]">{booking._id}</span>
-        </div>
-        <span className={`text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${getStatusColor(status)}`}>
+    <div style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}>
+      {/* Header */}
+      <div
+        className="flex items-center justify-between px-5 py-3"
+        style={{ borderBottom: "1px solid var(--cl-border)", background: "var(--cl-warm-gray)" }}
+      >
+        <p className="text-xs font-mono" style={{ color: "var(--cl-text-muted)" }}>
+          #{booking._id.slice(-8).toUpperCase()}
+        </p>
+        <span
+          className="cl-badge"
+          style={{ background: st.bg, color: st.color, borderColor: st.border }}
+        >
           {status}
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 border-t border-b border-zinc-100 py-3 text-xs">
-        <div>
-          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-0.5">Date</span>
-          <span className="font-bold text-zinc-800">{booking.date}</span>
-        </div>
-        <div>
-          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-0.5">Time Slot</span>
-          <span className="font-bold text-zinc-800">{booking.slot}</span>
-        </div>
-        <div>
-          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-0.5">Service ID</span>
-          <span className="font-bold text-zinc-650 truncate block max-w-[100px]">{booking.serviceId}</span>
-        </div>
-        <div>
-          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-0.5">Vendor ID</span>
-          <span className="font-bold text-zinc-650 truncate block max-w-[100px]">{booking.vendorId}</span>
-        </div>
+      {/* Body */}
+      <div className="p-5 grid grid-cols-2 gap-4">
+        {[
+          { label: "Date", value: booking.date },
+          { label: "Time Slot", value: booking.slot },
+          { label: "Service ID", value: `…${booking.serviceId.slice(-6)}` },
+          { label: "Vendor ID", value: `…${booking.vendorId.slice(-6)}` },
+        ].map((item, i) => (
+          <div key={i}>
+            <p className="cl-label">{item.label}</p>
+            <p className="text-sm font-semibold" style={{ color: "var(--cl-text)" }}>{item.value}</p>
+          </div>
+        ))}
       </div>
 
       {["pending", "confirmed"].includes(status) && (
-        <button
-          disabled={loading}
-          onClick={handleCancel}
-          className="w-full border border-zinc-300 hover:bg-zinc-50 text-red-650 font-bold py-2 rounded-lg text-xs transition uppercase tracking-wider cursor-pointer"
-        >
-          {loading ? "Cancelling..." : "Cancel Appointment"}
-        </button>
+        <div className="px-5 pb-5">
+          <button
+            disabled={loading}
+            onClick={handleCancel}
+            className="w-full py-2 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+            style={{
+              background: "transparent",
+              border: "1px solid var(--cl-border-strong)",
+              color: "#C0392B",
+              opacity: loading ? 0.6 : 1,
+            }}
+          >
+            {loading ? "Cancelling…" : "Cancel Appointment"}
+          </button>
+        </div>
       )}
     </div>
   );

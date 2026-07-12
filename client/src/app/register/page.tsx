@@ -3,25 +3,44 @@ import Link from "next/link";
 
 export default function RegisterPage() {
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-4 py-12">
-      <div className="w-full max-w-md space-y-8 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 rounded-3xl shadow-xl">
-        <div className="text-center space-y-2">
-          <span className="text-4xl">🏢</span>
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+    <div
+      className="flex-grow flex items-center justify-center px-4 py-16"
+      style={{ background: "var(--cl-bg)" }}
+    >
+      <div className="w-full max-w-md">
+        {/* Header */}
+        <div className="mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--cl-accent)" }}>
+            ServiceHub
+          </p>
+          <h1 className="text-3xl font-bold mb-2" style={{ color: "var(--cl-text)", letterSpacing: "-0.02em" }}>
             Create your account
-          </h2>
-          <p className="text-zinc-500 text-xs">
-            Join as a Customer or listing Vendor to get started today.
+          </h1>
+          <p className="text-sm" style={{ color: "var(--cl-text-muted)" }}>
+            Join as a customer or list your services as a vendor.
           </p>
         </div>
 
-        <RegisterForm />
-
-        <div className="text-center text-xs text-zinc-500">
-          Already have an account?{" "}
-          <Link href="/login" className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">
-            Log in here
-          </Link>
+        {/* Form card */}
+        <div style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}>
+          <div className="p-8">
+            <RegisterForm />
+          </div>
+          <div
+            className="px-8 py-4 flex items-center justify-center"
+            style={{ borderTop: "1px solid var(--cl-border)", background: "var(--cl-warm-gray)" }}
+          >
+            <p className="text-xs" style={{ color: "var(--cl-text-muted)" }}>
+              Already have an account?{" "}
+              <Link
+                href="/login"
+                className="font-semibold transition-colors hover:underline"
+                style={{ color: "var(--cl-accent)" }}
+              >
+                Sign in here
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>

@@ -9,7 +9,6 @@ interface Service {
   category: string;
   price: number;
   description?: string;
-  vendorId: string;
 }
 
 export default function ServiceList({ initialServices }: { initialServices: Service[] }) {
@@ -17,42 +16,66 @@ export default function ServiceList({ initialServices }: { initialServices: Serv
   const [services, setServices] = useState(initialServices);
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this service?")) return;
-
+    if (!confirm("Delete this service?")) return;
     try {
       await http.delete(`/api/services/${id}`);
       setServices(services.filter((s) => s._id !== id));
       router.refresh();
-    } catch (error) {
-      console.error("Delete failed:", error);
+    } catch {
       alert("Failed to delete service.");
     }
   };
 
   if (services.length === 0) {
     return (
-      <div className="bg-white border border-zinc-200 p-8 rounded-2xl text-center text-zinc-500 text-sm">
-        No services listed yet. Add one using the form above!
+      <div
+        className="py-12 text-center"
+        style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)", color: "var(--cl-text-muted)" }}
+      >
+        <p className="text-sm">No services yet. Add one above.</p>
       </div>
     );
   }
 
   return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {services.map((s) => (
-        <div key={s._id} className="bg-white border border-zinc-200 p-5 rounded-2xl flex flex-col justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="inline-block bg-red-50 text-red-650 text-[10px] font-bold uppercase px-2 py-0.5 rounded tracking-wider">
-              {s.category}
-            </span>
-            <h4 className="font-bold text-zinc-900 line-clamp-1">{s.title}</h4>
-            <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed">{s.description || "No description."}</p>
+    <div style={{ border: "1px solid var(--cl-border)" }}>
+      {/* Table header */}
+      <div
+        className="grid grid-cols-12 gap-4 px-5 py-3 text-xs font-semibold uppercase tracking-wider"
+        style={{ background: "var(--cl-warm-gray)", borderBottom: "1px solid var(--cl-border)", color: "var(--cl-text-muted)" }}
+      >
+        <span className="col-span-5">Service</span>
+        <span className="col-span-3">Category</span>
+        <span className="col-span-2">Price</span>
+        <span className="col-span-2 text-right">Action</span>
+      </div>
+
+      {services.map((s, i) => (
+        <div
+          key={s._id}
+          className="grid grid-cols-12 gap-4 px-5 py-4 items-center"
+          style={{
+            borderBottom: i < services.length - 1 ? "1px solid var(--cl-border)" : "none",
+            background: "var(--cl-surface)",
+          }}
+        >
+          <div className="col-span-5">
+            <p className="font-semibold text-sm line-clamp-1" style={{ color: "var(--cl-text)" }}>{s.title}</p>
+            {s.description && (
+              <p className="text-xs line-clamp-1 mt-0.5" style={{ color: "var(--cl-text-subtle)" }}>{s.description}</p>
+            )}
           </div>
-          <div className="flex justify-between items-center pt-3 border-t border-zinc-100">
-            <span className="font-black text-red-650">${s.price}</span>
+          <div className="col-span-3">
+            <span className="cl-badge cl-badge-accent">{s.category}</span>
+          </div>
+          <div className="col-span-2">
+            <span className="font-bold text-sm" style={{ color: "var(--cl-accent)" }}>${s.price}</span>
+          </div>
+          <div className="col-span-2 flex justify-end">
             <button
               onClick={() => handleDelete(s._id)}
-              className="text-red-655 hover:text-red-700 text-xs font-bold uppercase tracking-wider hover:underline cursor-pointer"
+              className="text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer hover:underline"
+              style={{ color: "#C0392B", background: "none", border: "none" }}
             >
               Delete
             </button>

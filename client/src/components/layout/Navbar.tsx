@@ -8,14 +8,11 @@ export default function Navbar() {
   const router = useRouter();
   const { data: session } = authClient.useSession();
   const [searchQuery, setSearchQuery] = useState("");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchQuery.trim()) {
-      router.push(`/services?category=${encodeURIComponent(searchQuery)}`);
-    } else {
-      router.push("/services");
-    }
+    router.push(searchQuery.trim() ? `/services?category=${encodeURIComponent(searchQuery.trim())}` : "/services");
   };
 
   const handleSignOut = async () => {
@@ -25,65 +22,69 @@ export default function Navbar() {
   };
 
   return (
-    <header className="w-full bg-white border-b border-zinc-200">
-      {/* 1. Thin top gradient bar */}
-      <div className="h-1.5 bg-gradient-to-r from-red-500 via-pink-500 via-fuchsia-600 to-amber-500 w-full" />
+    <header style={{ background: "var(--cl-surface)", borderBottom: "1px solid var(--cl-border)" }}>
+      {/* Claude copper accent strip */}
+      <div style={{ height: "2px", background: "linear-gradient(90deg, #D97757 0%, #C47D52 50%, #B8956A 100%)" }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 2. Top Sub-navigation row */}
-        <div className="flex justify-between items-center py-2 border-b border-zinc-100 text-[12px] text-zinc-600">
-          <div className="flex items-center gap-6">
-            <span className="cursor-pointer text-sm" title="Toggle dark mode">⚡</span>
-            <Link href="/" className="hover:text-red-650 transition">Pro</Link>
-            <Link href="/" className="hover:text-red-650 transition">Teams</Link>
-            <Link href="/" className="hover:text-red-650 transition">Pricing</Link>
-            <Link href="/" className="hover:text-red-650 transition">Documentation</Link>
+        {/* Top sub-bar */}
+        <div
+          className="flex items-center justify-between py-2 text-xs"
+          style={{ borderBottom: "1px solid var(--cl-border)", color: "var(--cl-text-muted)" }}
+        >
+          <div className="flex items-center gap-5">
+            <Link href="/services" className="hover:text-[var(--cl-accent)] transition-colors">Services</Link>
+            <Link href="/register" className="hover:text-[var(--cl-accent)] transition-colors">For Vendors</Link>
+            <Link href="/" className="hover:text-[var(--cl-accent)] transition-colors">Pricing</Link>
           </div>
-          <div>
-            <span className="text-zinc-400 font-medium">ServiceRegistry v1.0.0</span>
-          </div>
+          <span style={{ color: "var(--cl-text-subtle)" }}>ServiceHub v1.0</span>
         </div>
 
-        {/* 3. Main header navigation row */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between py-5 gap-4">
+        {/* Main nav */}
+        <div className="flex items-center justify-between py-4 gap-6">
           {/* Logo */}
-          <Link href="/" className="flex-shrink-0 flex items-center font-black text-3xl tracking-tighter text-zinc-900 select-none">
-            servicehub
+          <Link
+            href="/"
+            className="flex-shrink-0 text-xl font-bold tracking-tight select-none"
+            style={{ color: "var(--cl-text)", letterSpacing: "-0.02em" }}
+          >
+            Service<span style={{ color: "var(--cl-accent)" }}>Hub</span>
           </Link>
 
-          {/* Search bar */}
-          <form onSubmit={handleSearchSubmit} className="flex flex-grow max-w-2xl border border-zinc-300 overflow-hidden shadow-sm">
-            <div className="flex items-center bg-zinc-50 pl-3 text-zinc-400">
-              🔍
-            </div>
+          {/* Search */}
+          <form onSubmit={handleSearchSubmit} className="flex flex-grow max-w-xl" style={{ border: "1px solid var(--cl-border-strong)" }}>
             <input
               type="text"
-              placeholder="Search services (e.g. Home Cleaning, Appliance Repair)"
+              placeholder="Search services…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-zinc-50 px-3 py-2 text-sm text-zinc-900 placeholder-zinc-500 focus:outline-none"
+              className="w-full px-3 py-2 text-sm"
+              style={{ background: "var(--cl-warm-gray)", color: "var(--cl-text)", border: "none", outline: "none" }}
             />
             <button
               type="submit"
-              className="bg-zinc-900 hover:bg-zinc-800 text-white font-bold px-6 py-2 text-xs uppercase tracking-wider transition cursor-pointer"
+              className="px-5 py-2 text-xs font-semibold uppercase tracking-widest transition-colors cursor-pointer"
+              style={{ background: "var(--cl-text)", color: "white", border: "none", flexShrink: 0 }}
             >
               Search
             </button>
           </form>
 
-          {/* User Auth actions */}
-          <div className="flex items-center gap-4 flex-shrink-0">
+          {/* Auth */}
+          <div className="flex items-center gap-3 flex-shrink-0">
             {session ? (
               <>
                 <Link
                   href="/dashboard"
-                  className="text-zinc-900 hover:text-red-650 font-bold text-xs uppercase tracking-wider transition"
+                  className="text-xs font-semibold uppercase tracking-wider transition-colors"
+                  style={{ color: "var(--cl-text-muted)" }}
                 >
                   Dashboard
                 </Link>
                 <button
                   onClick={handleSignOut}
-                  className="border border-zinc-300 text-zinc-900 font-bold px-4 py-2 text-xs uppercase tracking-wider hover:bg-zinc-50 transition cursor-pointer"
+                  className="text-xs font-semibold uppercase tracking-wider px-4 py-2 transition-colors cursor-pointer"
+                  style={{ border: "1px solid var(--cl-border-strong)", color: "var(--cl-text)", background: "transparent" }}
                 >
                   Sign Out
                 </button>
@@ -91,16 +92,18 @@ export default function Navbar() {
             ) : (
               <>
                 <Link
-                  href="/register"
-                  className="border border-zinc-300 text-zinc-900 font-bold px-5 py-2.5 text-xs uppercase tracking-wider hover:bg-zinc-50 transition"
-                >
-                  Sign Up
-                </Link>
-                <Link
                   href="/login"
-                  className="text-zinc-900 hover:text-red-650 font-bold text-xs uppercase tracking-wider transition"
+                  className="text-xs font-semibold uppercase tracking-wider transition-colors"
+                  style={{ color: "var(--cl-text-muted)" }}
                 >
                   Sign In
+                </Link>
+                <Link
+                  href="/register"
+                  className="text-xs font-semibold uppercase tracking-wider px-4 py-2 transition-colors"
+                  style={{ background: "var(--cl-accent)", color: "white", border: "1px solid var(--cl-accent)" }}
+                >
+                  Get Started
                 </Link>
               </>
             )}

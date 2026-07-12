@@ -2,165 +2,158 @@
 import { useState } from "react";
 import { http } from "@/lib/http";
 
+const PRESET_TIMES = [
+  "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
+  "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
+  "04:00 PM", "05:00 PM", "06:00 PM",
+];
+
 export default function AvailabilityForm({ vendorId }: { vendorId: string }) {
   const [date, setDate] = useState("");
-  const [slotInput, setSlotInput] = useState("");
   const [slots, setSlots] = useState<string[]>([]);
+  const [customSlot, setCustomSlot] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const handleAddSlot = (e: React.FormEvent) => {
+  const addSlot = (time: string) => {
+    if (!slots.includes(time)) setSlots([...slots, time]);
+  };
+
+  const removeSlot = (time: string) => setSlots(slots.filter((s) => s !== time));
+
+  const addCustomSlot = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!slotInput) return;
-    if (slots.includes(slotInput)) {
+    if (!customSlot.trim()) return;
+    if (slots.includes(customSlot.trim())) {
       setError("Slot already added.");
       return;
     }
-    setSlots([...slots, slotInput]);
-    setSlotInput("");
+    setSlots([...slots, customSlot.trim()]);
+    setCustomSlot("");
     setError("");
-  };
-
-  const handleRemoveSlot = (slot: string) => {
-    setSlots(slots.filter((s) => s !== slot));
   };
 
   const handleSave = async () => {
     if (!date || slots.length === 0) {
-      setError("Please select a date and add at least one slot.");
+      setError("Please select a date and add at least one time slot.");
       return;
     }
-
     setLoading(true);
     setError("");
     setSuccess("");
-
     try {
-      await http.post(`/api/vendors/${vendorId}/availability`, {
-        date,
-        slots,
-      });
-      setSuccess("Availability configured successfully!");
+      await http.post(`/api/vendors/${vendorId}/availability`, { date, slots });
+      setSuccess("Availability saved successfully.");
     } catch (err: any) {
-      console.error(err);
-      setError(err.message || "Failed to configure availability.");
+      setError(err.message || "Failed to save availability.");
     } finally {
       setLoading(false);
     }
   };
 
-  const presetTimes = [
-    "09:00 AM",
-    "10:00 AM",
-    "11:00 AM",
-    "12:00 PM",
-    "01:00 PM",
-    "02:00 PM",
-    "03:00 PM",
-    "04:00 PM",
-    "05:00 PM",
-  ];
-
   return (
-    <div className="bg-white border border-zinc-200 p-6 rounded-2xl space-y-6 max-w-xl">
-      <h3 className="font-bold text-lg text-zinc-900">Configure Availability</h3>
+    <div
+      className="space-y-6 p-6"
+      style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)", maxWidth: "36rem" }}
+    >
+      <div>
+        <p className="font-semibold text-sm mb-1" style={{ color: "var(--cl-text)" }}>Configure Availability</p>
+        <p className="text-xs" style={{ color: "var(--cl-text-muted)" }}>Set available time slots for a specific date.</p>
+      </div>
 
       {error && (
-        <div className="p-3 bg-red-100 border border-red-205 text-red-650 text-xs rounded-lg font-semibold">
-          {error}
-        </div>
+        <div className="px-4 py-3 text-xs" style={{ background: "#FEF2F0", border: "1px solid #F5C5BC", color: "#C0392B" }}>{error}</div>
       )}
-
       {success && (
-        <div className="p-3 bg-emerald-100 border border-emerald-250 text-emerald-650 text-xs rounded-lg font-semibold">
-          {success}
-        </div>
+        <div className="px-4 py-3 text-xs" style={{ background: "#F0FAF4", border: "1px solid #B6E8C8", color: "#1A7A3C" }}>{success}</div>
       )}
 
-      <div className="space-y-4">
-        {/* Date Selector */}
-        <div>
-          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Select Date</label>
-          <input
-            type="date"
-            min={new Date().toISOString().split("T")[0]}
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
-          />
-        </div>
+      <div>
+        <label className="cl-label">Date</label>
+        <input
+          type="date"
+          min={new Date().toISOString().split("T")[0]}
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          className="cl-input"
+        />
+      </div>
 
-        {/* Presets */}
+      <div>
+        <label className="cl-label">Quick add preset times</label>
+        <div className="flex flex-wrap gap-1.5 mt-1">
+          {PRESET_TIMES.map((t, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => addSlot(t)}
+              disabled={slots.includes(t)}
+              className="text-xs py-1.5 px-2.5 transition-colors cursor-pointer"
+              style={{
+                background: slots.includes(t) ? "var(--cl-accent-light)" : "var(--cl-warm-gray)",
+                color: slots.includes(t) ? "var(--cl-accent)" : "var(--cl-text-muted)",
+                border: `1px solid ${slots.includes(t) ? "var(--cl-accent-border)" : "var(--cl-border)"}`,
+                cursor: slots.includes(t) ? "default" : "pointer",
+              }}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <form onSubmit={addCustomSlot} className="flex gap-0" style={{ border: "1px solid var(--cl-border)" }}>
+        <input
+          type="text"
+          placeholder="Custom time (e.g. 10:30 AM)"
+          value={customSlot}
+          onChange={(e) => setCustomSlot(e.target.value)}
+          className="flex-grow px-3 py-2 text-sm"
+          style={{ background: "var(--cl-warm-gray)", border: "none", color: "var(--cl-text)", outline: "none" }}
+        />
+        <button
+          type="submit"
+          className="px-4 py-2 text-xs font-semibold uppercase tracking-wider cursor-pointer"
+          style={{ background: "var(--cl-text)", color: "white", border: "none", flexShrink: 0 }}
+        >
+          Add
+        </button>
+      </form>
+
+      {slots.length > 0 && (
         <div>
-          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-2">Quick Add Preset Times</label>
-          <div className="flex flex-wrap gap-2">
-            {presetTimes.map((time, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => {
-                  if (!slots.includes(time)) setSlots([...slots, time]);
-                }}
-                className="py-1.5 px-3 rounded-lg text-xs font-bold border border-zinc-300 hover:border-red-500 bg-zinc-50 text-zinc-800 transition cursor-pointer"
+          <label className="cl-label">Configured slots ({slots.length})</label>
+          <div className="flex flex-wrap gap-1.5 mt-2">
+            {slots.map((s, i) => (
+              <span
+                key={i}
+                className="flex items-center gap-1 text-xs py-1 px-2.5"
+                style={{ background: "var(--cl-accent-light)", color: "var(--cl-accent)", border: "1px solid var(--cl-accent-border)" }}
               >
-                + {time}
-              </button>
+                {s}
+                <button
+                  type="button"
+                  onClick={() => removeSlot(s)}
+                  className="ml-1 font-bold hover:opacity-70 cursor-pointer"
+                  style={{ color: "var(--cl-accent)" }}
+                >
+                  ×
+                </button>
+              </span>
             ))}
           </div>
         </div>
-
-        {/* Custom Input */}
-        <form onSubmit={handleAddSlot} className="flex gap-2">
-          <input
-            type="text"
-            placeholder="e.g. 10:30 AM"
-            value={slotInput}
-            onChange={(e) => setSlotInput(e.target.value)}
-            className="flex-grow text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
-          />
-          <button
-            type="submit"
-            className="bg-zinc-900 hover:bg-zinc-800 text-white font-bold px-5 rounded-lg text-xs uppercase tracking-wider transition cursor-pointer"
-          >
-            Add
-          </button>
-        </form>
-
-        {/* Active Slots list */}
-        <div>
-          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-2">Configured Slots for Date</label>
-          {slots.length === 0 ? (
-            <p className="text-zinc-500 text-xs italic">No slots added yet.</p>
-          ) : (
-            <div className="flex flex-wrap gap-2 bg-zinc-50 p-4 rounded-xl border border-zinc-200">
-              {slots.map((s, idx) => (
-                <span
-                  key={idx}
-                  className="inline-flex items-center gap-1 bg-white border border-zinc-200 px-3 py-1 rounded-lg text-xs font-bold text-zinc-800"
-                >
-                  {s}
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveSlot(s)}
-                    className="text-red-500 hover:text-red-700 font-extrabold ml-1 cursor-pointer"
-                  >
-                    &times;
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+      )}
 
       <button
         type="button"
         disabled={loading || !date || slots.length === 0}
         onClick={handleSave}
-        className="w-full bg-zinc-900 hover:bg-zinc-800 disabled:bg-zinc-200 disabled:text-zinc-450 text-white font-bold py-2.5 rounded-lg text-xs transition uppercase tracking-wider shadow-md cursor-pointer"
+        className="cl-btn-primary w-full text-center"
+        style={{ display: "block", opacity: loading || !date || slots.length === 0 ? 0.5 : 1 }}
       >
-        {loading ? "Saving Schedule..." : "Save Schedule"}
+        {loading ? "Saving…" : "Save Availability"}
       </button>
     </div>
   );

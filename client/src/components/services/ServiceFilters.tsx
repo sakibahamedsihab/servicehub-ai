@@ -2,6 +2,15 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 
+const CATEGORIES = [
+  "Home Cleaning",
+  "Appliance Repair",
+  "Personal Grooming",
+  "IT & Tech Support",
+  "Moving & Packing",
+  "Event Management",
+];
+
 export default function ServiceFilters() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -12,107 +21,86 @@ export default function ServiceFilters() {
   const [maxPrice, setMaxPrice] = useState(searchParams.get("maxPrice") || "");
   const [sort, setSort] = useState(searchParams.get("sort") || "");
 
-  const categories = [
-    "Home Cleaning",
-    "Appliance Repair",
-    "Personal Grooming",
-    "IT & Tech Support",
-    "Moving & Packing",
-    "Event Management",
-  ];
-
-  const handleApplyFilters = (e: React.FormEvent) => {
+  const applyFilters = (e: React.FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();
-
     if (category) params.set("category", category);
     if (minPrice) params.set("minPrice", minPrice);
     if (maxPrice) params.set("maxPrice", maxPrice);
     if (sort) params.set("sort", sort);
-
-    startTransition(() => {
-      router.push(`/services?${params.toString()}`);
-    });
+    startTransition(() => router.push(`/services?${params.toString()}`));
   };
 
-  const handleClear = () => {
-    setCategory("");
-    setMinPrice("");
-    setMaxPrice("");
-    setSort("");
+  const clearFilters = () => {
+    setCategory(""); setMinPrice(""); setMaxPrice(""); setSort("");
     router.push("/services");
   };
 
   return (
-    <form onSubmit={handleApplyFilters} className="bg-white border border-zinc-200 p-6 rounded-2xl space-y-4">
-      <h3 className="font-bold text-lg text-zinc-900 mb-2">Filter Services</h3>
-      
-      <div className="space-y-4">
-        {/* Category */}
-        <div>
-          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Category</label>
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
-          >
-            <option value="">All Categories</option>
-            {categories.map((cat, idx) => (
-              <option key={idx} value={cat}>{cat}</option>
-            ))}
-          </select>
-        </div>
+    <form
+      onSubmit={applyFilters}
+      className="p-5 space-y-5"
+      style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}
+    >
+      <p className="font-semibold text-sm" style={{ color: "var(--cl-text)" }}>Filters</p>
 
-        {/* Price Range */}
-        <div>
-          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Price Range ($)</label>
-          <div className="grid grid-cols-2 gap-2">
-            <input
-              type="number"
-              placeholder="Min"
-              value={minPrice}
-              onChange={(e) => setMinPrice(e.target.value)}
-              className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
-            />
-            <input
-              type="number"
-              placeholder="Max"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(e.target.value)}
-              className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
-            />
-          </div>
-        </div>
+      <div>
+        <label className="cl-label">Category</label>
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          className="cl-input"
+        >
+          <option value="">All Categories</option>
+          {CATEGORIES.map((c, i) => <option key={i} value={c}>{c}</option>)}
+        </select>
+      </div>
 
-        {/* Sort */}
-        <div>
-          <label className="block text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-1.5">Sort By</label>
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            className="w-full text-sm rounded-lg border border-zinc-350 bg-zinc-50 px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-900 focus:bg-white transition"
-          >
-            <option value="">Default</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-          </select>
+      <div>
+        <label className="cl-label">Price range ($)</label>
+        <div className="grid grid-cols-2 gap-2">
+          <input
+            type="number"
+            placeholder="Min"
+            value={minPrice}
+            onChange={(e) => setMinPrice(e.target.value)}
+            className="cl-input"
+          />
+          <input
+            type="number"
+            placeholder="Max"
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(e.target.value)}
+            className="cl-input"
+          />
         </div>
       </div>
 
-      <div className="pt-4 grid grid-cols-2 gap-2">
+      <div>
+        <label className="cl-label">Sort by</label>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} className="cl-input">
+          <option value="">Default</option>
+          <option value="price_asc">Price: Low → High</option>
+          <option value="price_desc">Price: High → Low</option>
+        </select>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 pt-2">
         <button
           type="button"
-          onClick={handleClear}
-          className="w-full border border-zinc-300 hover:bg-zinc-50 text-zinc-700 font-bold py-2 rounded-lg text-sm transition uppercase tracking-wider cursor-pointer"
+          onClick={clearFilters}
+          className="cl-btn-outline text-center"
+          style={{ display: "block" }}
         >
           Clear
         </button>
         <button
           type="submit"
           disabled={isPending}
-          className="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-2 rounded-lg text-sm transition uppercase tracking-wider cursor-pointer"
+          className="cl-btn-primary text-center"
+          style={{ display: "block", opacity: isPending ? 0.7 : 1 }}
         >
-          {isPending ? "..." : "Apply"}
+          {isPending ? "…" : "Apply"}
         </button>
       </div>
     </form>

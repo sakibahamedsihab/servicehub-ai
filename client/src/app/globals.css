@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --cl-bg: #FAF9F7;
+    --cl-surface: #FFFFFF;
+    --cl-border: #E8E5DF;
+    --cl-border-strong: #D4CFC8;
+    --cl-text: #1A1A18;
+    --cl-text-muted: #6B6860;
+    --cl-text-subtle: #9C9891;
+    --cl-accent: #D97757;
+    --cl-accent-hover: #C86843;
+    --cl-accent-light: #FDF3EE;
+    --cl-accent-border: #F0CDB9;
+    --cl-copper: #C47D52;
+    --cl-warm-gray: #F5F4F1;
+  }
+
+  * {
+    border-radius: 0 !important;
+  }
+
+  html {
+    background: var(--cl-bg);
+    color: var(--cl-text);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--cl-bg);
+    color: var(--cl-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input, select, textarea, button {
+    border-radius: 0 !important;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--cl-accent) !important;
+    outline-offset: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .cl-surface { background: var(--cl-surface); border: 1px solid var(--cl-border); }
+  .cl-accent { background: var(--cl-accent); color: white; }
+  .cl-accent-text { color: var(--cl-accent); }
+  .cl-border { border-color: var(--cl-border); }
+  .cl-text-muted { color: var(--cl-text-muted); }
+  .cl-input {
+    background: var(--cl-warm-gray);
+    border: 1px solid var(--cl-border);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--cl-text);
+    width: 100%;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .cl-input:focus {
+    background: white;
+    border-color: var(--cl-accent);
+    outline: none;
+  }
+  .cl-btn-primary {
+    background: var(--cl-text);
+    color: white;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--cl-text);
+    transition: background 0.15s, border-color 0.15s;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .cl-btn-primary:hover { background: #2D2D2B; border-color: #2D2D2B; }
+  .cl-btn-accent {
+    background: var(--cl-accent);
+    color: white;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--cl-accent);
+    transition: background 0.15s;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .cl-btn-accent:hover { background: var(--cl-accent-hover); border-color: var(--cl-accent-hover); }
+  .cl-btn-outline {
+    background: transparent;
+    color: var(--cl-text);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--cl-border-strong);
+    transition: background 0.15s, border-color 0.15s;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .cl-btn-outline:hover { background: var(--cl-warm-gray); border-color: var(--cl-border-strong); }
+  .cl-label {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cl-text-muted);
+    margin-bottom: 0.375rem;
+  }
+  .cl-badge {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid;
+    display: inline-block;
+  }
+  .cl-badge-accent {
+    background: var(--cl-accent-light);
+    color: var(--cl-accent);
+    border-color: var(--cl-accent-border);
+  }
+  .cl-badge-neutral {
+    background: var(--cl-warm-gray);
+    color: var(--cl-text-muted);
+    border-color: var(--cl-border);
+  }
+  .cl-badge-dark {
+    background: var(--cl-text);
+    color: white;
+    border-color: var(--cl-text);
+  }
+  .cl-badge-warning {
+    background: #FEF9EE;
+    color: #92670A;
+    border-color: #F5E4B6;
+  }
 }

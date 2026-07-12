@@ -3,25 +3,44 @@ import Link from "next/link";
 
 export default function LoginPage() {
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-4 py-12">
-      <div className="w-full max-w-md space-y-8 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 rounded-3xl shadow-xl">
-        <div className="text-center space-y-2">
-          <span className="text-4xl">🔑</span>
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
-            Welcome back to ServiceHub
-          </h2>
-          <p className="text-zinc-500 text-xs">
-            Log in to manage appointments or book local professionals.
+    <div
+      className="flex-grow flex items-center justify-center px-4 py-16"
+      style={{ background: "var(--cl-bg)" }}
+    >
+      <div className="w-full max-w-md">
+        {/* Header */}
+        <div className="mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--cl-accent)" }}>
+            ServiceHub
+          </p>
+          <h1 className="text-3xl font-bold mb-2" style={{ color: "var(--cl-text)", letterSpacing: "-0.02em" }}>
+            Welcome back
+          </h1>
+          <p className="text-sm" style={{ color: "var(--cl-text-muted)" }}>
+            Sign in to manage your appointments and bookings.
           </p>
         </div>
 
-        <LoginForm />
-
-        <div className="text-center text-xs text-zinc-500">
-          New to ServiceHub?{" "}
-          <Link href="/register" className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">
-            Create an account
-          </Link>
+        {/* Form card */}
+        <div style={{ background: "var(--cl-surface)", border: "1px solid var(--cl-border)" }}>
+          <div className="p-8">
+            <LoginForm />
+          </div>
+          <div
+            className="px-8 py-4 flex items-center justify-center"
+            style={{ borderTop: "1px solid var(--cl-border)", background: "var(--cl-warm-gray)" }}
+          >
+            <p className="text-xs" style={{ color: "var(--cl-text-muted)" }}>
+              New to ServiceHub?{" "}
+              <Link
+                href="/register"
+                className="font-semibold transition-colors hover:underline"
+                style={{ color: "var(--cl-accent)" }}
+              >
+                Create an account
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>
